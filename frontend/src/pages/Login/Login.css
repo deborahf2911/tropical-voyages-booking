@@ -1,0 +1,35 @@
+.login-page{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#F5F7FB;
+
+}
+
+.login-card{
+
+    width:420px;
+
+    padding:20px;
+
+    border-radius:18px !important;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08) !important;
+
+}
+
+.logo{
+
+    width:110px;
+
+    height:110px;
+
+    object-fit:contain;
+
+}
