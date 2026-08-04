@@ -11,4 +11,14 @@ export interface Booking {
 
   flightDetails: string;
   travelAgent: string;
+
+  hotelName: string;
+  hotelAddress: string;
+  roomType: string;
+  mealPlan: string;
+  checkIn: string;
+  checkOut: string;
+  remarks: string;
+  noOfNights: number;
+  noOfRooms: number;
 }

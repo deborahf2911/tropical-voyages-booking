@@ -1,4 +1,10 @@
-import { Bell, Menu, ChevronDown } from "lucide-react";
+import {
+  Bell,
+  Menu,
+  ChevronDown,
+  UserCircle2,
+} from "lucide-react";
+
 import { useLocation } from "react-router-dom";
 
 import "./Topbar.scss";
@@ -7,47 +13,65 @@ export default function Topbar() {
 
     const location = useLocation();
 
-    const pageTitles: Record<string, string> = {
-        "/dashboard": "Dashboard",
-        "/bookings": "Send Voucher",
-        "/enquiries": "Enquiries",
-        "/tours": "Tours",
-        "/customers": "Customers",
-        "/vouchers": "Vouchers",
-        "/payments": "Payments",
-        "/reports": "Reports",
-        "/settings": "Settings",
-    };
+    const pageTitles: Record<string,string> = {
 
-    const title = pageTitles[location.pathname] || "";
+        "/dashboard":"Dashboard",
+        "/bookings":"Send Voucher",
+        "/vouchers":"Send Voucher to Hotel",
+        "/customers":"Customers",
+        "/reports":"Reports",
+        "/payments":"Payments",
+        "/tours":"Tours",
+        "/settings":"Settings",
+        "/enquiries":"Enquiries",
+
+    };
 
     return (
 
         <header className="topbar">
 
+            <div className="wave"></div>
+
             <div className="left">
 
-                <Menu size={24} />
+                <button className="menu-btn">
 
-                <h1>{title}</h1>
+                    <Menu size={28}/>
+
+                </button>
+
+                <h1>
+
+                    {pageTitles[location.pathname]}
+
+                </h1>
 
             </div>
 
             <div className="right">
 
-                <Bell size={21} />
+                <button className="bell">
 
-                <div className="avatar"></div>
+                    <Bell size={21}/>
 
-                <div>
+                </button>
 
-                    <strong>Admin User</strong>
+                <div className="profile">
 
-                    <span>Administrator</span>
+                    <UserCircle2 size={44}/>
+
+                    <div>
+
+                        <strong>Admin User</strong>
+
+                        <span>Administrator</span>
+
+                    </div>
+
+                    <ChevronDown size={18}/>
 
                 </div>
-
-                <ChevronDown size={18} />
 
             </div>
 

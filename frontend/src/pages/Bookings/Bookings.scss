@@ -1,18 +1,68 @@
-.bookings-page {
-    display: grid;
-    grid-template-columns: 42% 58%;
-    gap: 28px;
-    align-items: start;
+.bookings-page{
+
+    display:grid;
+
+    grid-template-columns:
+
+    44%
+    56%;
+
+    gap:24px;
+
+    position:relative;
+
+}
+
+.bookings-page::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    url("../../assets/images/background-pattern.png")
+    center
+    center;
+
+    background-size:cover;
+
+    opacity:.06;
+
+    pointer-events:none;
+
 }
 
 .booking-form-card,
-.preview-card {
-    background: #FFFFFF;
-    border: 1px solid #E7EDF5;
-    border-radius: 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,.04);
-    padding: 22px;
-    min-height: 700px;
+.preview-card{
+
+    position:relative;
+
+    z-index:2;
+
+    background:white;
+
+    border-radius:22px;
+
+    border:1px solid #DCE8EE;
+
+    padding:22px;
+
+    box-shadow:
+
+    0 12px 35px rgba(0,0,0,.05);
+
+}
+
+.page{
+
+    background:#F6F8FB;
+
+    min-height:100vh;
+
+    padding:28px;
 }
 
 .form-grid {

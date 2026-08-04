@@ -10,11 +10,14 @@ import "@fontsource/inter/700.css";
 import "./index.css";
 import App from "./App";
 import theme from "./theme/theme";
+import { BookingProvider } from "./context/BookingContext";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
-      <App />
+      <BookingProvider>
+          <App />
+      </BookingProvider>
     </ThemeProvider>
   </StrictMode>
 );

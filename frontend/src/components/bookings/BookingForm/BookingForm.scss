@@ -1,25 +1,126 @@
+.booking-header{
+
+    margin-bottom:34px;
+
+}
+
+.booking-header span{
+
+    color:#17A6A6;
+
+    font-size:12px;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+}
+
+.booking-header h2{
+
+    margin-top:8px;
+
+    margin-bottom:0;
+
+    font-size:30px;
+
+    color:#163A50;
+
+    font-weight:700;
+
+}
+
 .booking-form-card{
 
-    background:#fff;
+    background:white;
 
-    border-radius:22px;
+    border-radius:30px;
 
-    padding:20px;
+    padding:38px;
+
+    border:1px solid #E5EEF2;
 
     box-shadow:
-        0 8px 30px rgba(16,24,40,.06);
+        0 20px 45px rgba(0,0,0,.05);
+
+    position:relative;
+
+    overflow:hidden;
 
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+.booking-form-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-80px;
+
+    right:-90px;
+
+    width:260px;
+
+    height:260px;
+
+    border-radius:50%;
+
+    background:rgba(17,138,138,.05);
+
+}
+
+.bookings-table-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+  overflow-x: auto;
+}
+
+.bookings-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.bookings-table-card thead {
+  background: #f6f8fb;
+}
+
+.bookings-table-card th {
+  text-align: left;
+  padding: 18px 22px;
+  color: #114A73;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.bookings-table-card td {
+  padding: 18px 22px;
+  color: #556575;
+  font-size: 15px;
+  border-top: 1px solid #edf1f5;
+}
+
+.bookings-table-card tbody tr:hover {
+  background: #f8fbfc;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
     gap:26px;
+
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
+.form-group{
+
+    gap:10px;
+
 }
 
 .form-group label {
@@ -33,34 +134,29 @@
 }
 
 .form-group input,
-.form-group select {
-    height:56px;
+.form-group select,
+.form-group textarea{
+
+    height:50px;
 
     border-radius:14px;
 
-    padding:0 18px;
+    border:1px solid #E4EAF2;
 
-    font-size:15px;
+    background:#FAFBFD;
 
-    border:1px solid #E3E8EF;
+    padding:0 16px;
 
-    background:white;
+    font-size:14px;
 
-    border-color:#1F6FEB;
-
-    box-shadow:0 0 0 4px rgba(31,111,235,.10);
 }
 
-.form-group textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #D7DFE8;
-    border-radius: 8px;
-    font-size: 14px;
-    resize: vertical;
-    min-height: 100px;
-    box-sizing: border-box;
-    font-family: inherit;
+.form-group textarea{
+
+    height:110px;
+
+    padding-top:14px;
+
 }
 
 .form-group textarea:focus {
@@ -89,15 +185,20 @@
     box-sizing:border-box;
 }
 
-.hotel-btn {
-    margin-top: 28px;
-    width: 100%;
-    height: 48px;
-    border: none;
-    border-radius: 10px;
-    background: #1d5ea8;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
+.hotel-btn{
+
+    width:100%;
+
+    height:56px;
+
+    border-radius:16px;
+
+    background:#1C4975;
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:16px;
+
 }

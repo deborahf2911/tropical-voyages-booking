@@ -1,6 +1,7 @@
 import type { Booking } from "../../../types/Booking";
 import "./BookingForm.scss";
 import { generateBookingReference } from "../../../utils/generateBookingReference";
+import { useNavigate } from "react-router-dom";
 
 interface Props {
   booking: Booking;
@@ -11,8 +12,21 @@ export default function BookingForm({
   booking,
   setBooking,
 }: Props) {
+  const navigate = useNavigate();
+
   return (
     <div className="booking-form-card">
+
+      <div className="booking-header">
+
+          <div>
+
+              <span>BOOKING DETAILS</span>
+
+
+          </div>
+
+      </div>
 
       <div className="form-grid">
 
@@ -185,7 +199,24 @@ export default function BookingForm({
 
       </div>
 
-      <button className="hotel-btn">
+      <button
+        className="hotel-btn"
+        onClick={() => {
+
+          if (
+            !booking.bookingReference ||
+            !booking.guestName ||
+            !booking.nationality ||
+            !booking.arrivalDate ||
+            !booking.departureDate
+          ) {
+            alert("Please complete the booking details first.");
+            return;
+          }
+
+          navigate("/vouchers");
+        }}
+      >
         Book Hotel
       </button>
 

@@ -9,7 +9,8 @@ import {
 
 import { useNavigate } from "react-router-dom";
 
-import logo from "../../assets/logo/tropical-ceylon-logo.png";
+// import logo from "../../assets/logo/tropical-ceylon-logo.png";
+import logo from "../../assets/images/tropical-ceylon-logo2.png";
 import "./Login.css";
 
 export default function Login() {

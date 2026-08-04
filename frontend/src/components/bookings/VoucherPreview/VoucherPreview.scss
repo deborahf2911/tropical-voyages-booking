@@ -1,265 +1,248 @@
-.preview-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
+.preview-card {
+    background: white;
+    border-radius: 28px;
+    padding: 34px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.05);
 }
 
-.preview-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #2F6EDB;
-    color: #fff;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.preview-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
 }
 
-.preview-title h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-    color: #163B67;
+.preview-icon{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#138A8A;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
 }
 
-/* ================= VOUCHER ================= */
-
-.voucher-paper {
-    background: #fff;
-    border: 1px solid #E6EAF0;
-    border-radius: 16px;
-
-    width: 100%;
-    height: 760px;
-
-    padding: 24px;
-
-    display: flex;
-    flex-direction: column;
-    box-sizing: border-box;
+.preview-title h2{
+    margin:0;
+    color:#153B50;
+    font-size:24px;
+    font-weight:700;
 }
 
-/* ================= HEADER ================= */
+.voucher-paper{
 
-.voucher-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    overflow:hidden;
 
-    padding-bottom: 16px;
-    margin-bottom: 18px;
+    border-radius:20px;
 
-    border-bottom: 1px solid #ECECEC;
+    background:white;
+
+    border:1.5px solid #8fd5d5;
+    box-shadow:0 8px 24px rgba(0,0,0,.04);
+
+    padding:0;
+
 }
 
-.voucher-logo img {
-    width: 120px;
+.voucher-header{
+
+    position:relative;
+
 }
 
-.voucher-title {
-    text-align: right;
+.voucher-header-bg{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    object-fit:cover;
+
 }
 
-.voucher-title h1 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: 1px;
+.voucher-ref{
 
-    color: #333;
+    position:absolute;
+
+    right:34px;
+
+    top:22px;
+
+    background:#f79b18;
+
+    color:white;
+
+    border-radius:10px;
+
+    font-weight:700;
+
+    font-size:18px;
+
+    padding:10px 18px;
+
+    letter-spacing:.3px;
+
+    box-shadow:0 10px 22px rgba(0,0,0,.15);
+
 }
 
-.voucher-number {
-    margin-top: 8px;
-
-    display: inline-block;
-
-    padding: 5px 12px;
-
-    border-radius: 6px;
-
-    background: #F3F6FA;
-
-    font-size: 10px;
-    color: #666;
+.voucher-content{
+    padding:30px 34px; 
 }
 
-/* ================= CONTENT ================= */
-
-.voucher-content {
-    display: grid;
-    grid-template-columns: 45% 55%;
-    gap: 26px;
-    align-items: start;
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    gap:24px;
+    margin-bottom:26px;
 }
 
-.voucher-left {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.info-divider{
+    width:1px;
+    background:repeating-linear-gradient(
+        to bottom,
+        #d7dde3 0 4px,
+        transparent 4px 10px
+    );
 }
 
-.info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    row-gap: 12px;
-    column-gap: 18px;
+.info-column{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
 }
 
-.info-block {
-    display: flex;
-    flex-direction: column;
-    font-size: 13px;
-    line-height: 1.4;
+.info-row{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding-bottom:16px;
+    border-bottom:1px dashed #d9e1e6;
 }
 
-.info-block label {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #8B8B8B;
-    margin-bottom: 4px;
+.info-row:last-child{
+    border-bottom:none;
+    padding-bottom:0;
 }
 
-.info-block h3 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 600;
-    color: #222;
+.info-icon{
+    color:#0d9a9c;
+    flex-shrink:0;
+    margin-top:2px;
 }
 
-.voucher-image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.info-row span{
+    display:block;
+    font-size:14px;
+    color:#5f6f7f;
+    margin-bottom:5px;
+    font-weight:600;
 }
 
-.voucher-image img {
-    width: 82%;
-    max-width: 300px;
-    height: auto;
-
-    object-fit: contain;
-
-    border-radius: 12px;
-
-    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+.info-row strong{
+    display:block;
+    font-size:16px;
+    color:#113c59;
+    font-weight:600;
+    line-height:1.45;
 }
 
-.flight-box {
-    margin-top: 22px;
-    border: 1px solid #E4E7EB;
-    border-radius: 10px;
-    padding: 14px;
-    background: #FAFAFA;
+.flight-box{
+    border-top:1px dashed #d9e1e6;
+    padding-top:22px;
 }
 
-.flight-box label {
-    display: block;
-    margin-bottom: 8px;
-
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-
-    color: #8B8B8B;
+.flight-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
 }
 
-.flight-box p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.6;
-    white-space: pre-wrap;
-    color: #222;
-}
-/* ================= FOOTER ================= */
-
-.voucher-footer {
-    margin-top: 28px;
-
-    padding-top: 14px;
-
-    border-top: 1px solid #ECECEC;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-
-    font-size: 11px;
-    color: #666;
-
-    line-height: 1.5;
+.flight-header span{
+    font-size:14px;
+    font-weight:700;
+    color:#123b56;
 }
 
-.voucher-footer span {
-    color: #1D5EA8;
-    font-weight: 600;
+.flight-text{
+    margin:0;
+    white-space:pre-wrap;
+    word-break:break-word;
+    font-size:14px;
+    line-height:1.7;
+    color:#334155;
 }
 
-/* ================= PLACEHOLDER ================= */
+.voucher-bottom{
 
-.voucher-placeholder {
-    flex: 1;
+    margin-top:24px;
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    border: 2px dashed #D8E2EE;
-    border-radius: 12px;
-
-    background: #FAFBFC;
-
-    text-align: center;
-
-    h3 {
-        margin-bottom: 8px;
-        color: #1D5EA8;
-        font-size: 20px;
-    }
-
-    p {
-        max-width: 300px;
-        line-height: 1.6;
-        color: #6B7280;
-        font-size: 14px;
-    }
 }
 
-/* ================= RESPONSIVE ================= */
+.voucher-bottom img{
 
-@media (max-width:1200px){
+    display:block;
 
-    .voucher-paper{
-        height:auto;
-    }
+    width:100%;
 
-    .voucher-top{
-        flex-direction:column;
-        gap:16px;
-    }
+}
 
-    .voucher-title{
-        text-align:left;
-    }
 
-    .voucher-content{
+.voucher-placeholder{
+
+    height:600px;
+
+    border:2px dashed #DCE5EA;
+
+    border-radius:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#FBFCFD;
+
+    text-align:center;
+}
+
+.voucher-placeholder h3{
+
+    color:#138A8A;
+
+    margin-bottom:10px;
+}
+
+.voucher-placeholder p{
+
+    color:#7B8794;
+
+    width:300px;
+
+    line-height:1.7;
+}
+
+@media(max-width:900px){
+
+    .info-grid{
         grid-template-columns:1fr;
     }
 
-    .voucher-image img{
-        max-height:340px;
+    .info-divider{
+        display:none;
     }
 
-    .voucher-footer{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:10px;
+    .voucher-ref{
+        right:16px;
+        top:16px;
+        font-size:15px;
+        padding:8px 14px;
     }
-
 }

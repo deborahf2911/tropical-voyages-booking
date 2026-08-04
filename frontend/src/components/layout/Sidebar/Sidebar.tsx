@@ -14,7 +14,9 @@ import {
 import { NavLink } from "react-router-dom";
 
 import logo from "../../../assets/logo/tropical-ceylon-logo.png";
-import logo2 from "../../../assets/images/tropical-ceylon-logo2.png";
+// import logo2 from "../../../assets/images/tropical-ceylon-logo2.png";
+import logo2 from "../../../assets/logo/tropical-ceylon-logo3.png";
+import sidebarBg from "../../../assets/images/sidebar-image1.png";
 
 import "./Sidebar.scss";
 
@@ -24,7 +26,13 @@ export default function Sidebar() {
 
         <aside className="sidebar">
 
-            <div>
+            <img
+                src={sidebarBg}
+                className="sidebar-bg"
+                alt=""
+            />
+
+            <div className="sidebar-content">
 
                 <div className="logo">
 

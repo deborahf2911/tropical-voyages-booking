@@ -1,7 +1,17 @@
 import type { Booking } from "../../../types/Booking";
 import logo from "../../../assets/images/tropical-ceylon-logo.png";
-import voucherImage from "../../../assets/images/voucher-image.jpg";
-import { Eye } from "lucide-react";
+import logo2 from "../../../assets/images/voucher-image.jpg";
+// import voucherImage from "../../../assets/images/voucher-image.jpg";
+import voucherTopBg from "../../../assets/images/voucher-top-bg.png";
+import voucherBottom from "../../../assets/images/voucher-bottom-image.png";
+import {
+  Eye,
+  UserRound,
+  Globe,
+  CalendarDays,
+  Users,
+  Plane,
+} from "lucide-react";
 
 import "./VoucherPreview.scss";
 
@@ -38,104 +48,108 @@ export default function VoucherPreview({ booking }: Props) {
 
         <div className="voucher-paper">
 
-            <div className="voucher-top">
+            <div className="voucher-header">
 
-                <div className="voucher-logo">
-                    <img src={voucherImage} alt="Tropical Ceylon Voyages" />
-                </div>
+                <img
+                    src={voucherTopBg}
+                    alt=""
+                    className="voucher-header-bg"
+                />
 
-                <div className="voucher-title">
-                    <h1>TRAVEL VOUCHER</h1>
-
-                    <div className="voucher-number">
-                        {booking.bookingReference || "TCV-IN-000001"}
-                    </div>
+                <div className="voucher-ref">
+                    {booking.bookingReference}
                 </div>
 
             </div>
 
             <div className="voucher-content">
 
-                <div className="voucher-left">
+                <div className="info-grid">
 
-                    <div className="info-grid">
+                    <div className="info-column">
 
-                        <div className="info-block">
-                            <label>Guest Name</label>
-                            <h3>{booking.guestName}</h3>
+                    <div className="info-row">
+                        <UserRound className="info-icon" size={22}/>
+                        <div>
+                        <span>Guest Name</span>
+                        <strong>{booking.guestName}</strong>
                         </div>
+                    </div>
 
-                        <div className="info-block">
-                            <label>Nationality</label>
-                            <h3>{booking.nationality}</h3>
+                    <div className="info-row">
+                        <CalendarDays className="info-icon" size={22}/>
+                        <div>
+                        <span>Arrival Date</span>
+                        <strong>{formatDate(booking.arrivalDate)}</strong>
                         </div>
+                    </div>
 
-                        <div className="info-block">
-                            <label>Arrival Date</label>
-                            <h3>{formatDate(booking.arrivalDate)}</h3>
+                    <div className="info-row">
+                        <Users className="info-icon" size={22}/>
+                        <div>
+                        <span>No. of Pax</span>
+                        <strong>
+                            {booking.adults} Adult{booking.adults > 1 ? "s" : ""}
+                            {booking.children > 0 &&
+                            `, ${booking.children} ${booking.children > 1 ? "Children" : "Child"}`
+                            }
+                        </strong>
                         </div>
-
-                        <div className="info-block">
-                            <label>Departure Date</label>
-                            <h3>{formatDate(booking.departureDate)}</h3>
-                        </div>
-
-                    
-                        <div className="info-block">
-                            <label>No. of Pax</label>
-
-                            <h3>
-                                {[
-                                    booking.adults > 0 &&
-                                        `${booking.adults} Adult${booking.adults > 1 ? "s" : ""}`,
-                                    booking.children > 0 &&
-                                        `${booking.children} ${booking.children === 1 ? "Child" : "Children"}`
-                                ]
-                                    .filter(Boolean)
-                                    .join(", ") || "-"}
-                            </h3>
-
-                        </div>
-
-                        <div className="info-block">
-                            <label>Travel Agent</label>
-                            <h3>{booking.travelAgent}</h3>
-                        </div>
+                    </div>
 
                     </div>
 
-                    <div className="flight-box">
-                        <label>Flight Details</label>
+                    <div className="info-divider"/>
 
-                        <p>
-                            {booking.flightDetails}
-                        </p>
+                    <div className="info-column">
+
+                    <div className="info-row">
+                        <Globe className="info-icon" size={22}/>
+                        <div>
+                        <span>Nationality</span>
+                        <strong>{booking.nationality}</strong>
+                        </div>
+                    </div>
+
+                    <div className="info-row">
+                        <CalendarDays className="info-icon" size={22}/>
+                        <div>
+                        <span>Departure Date</span>
+                        <strong>{formatDate(booking.departureDate)}</strong>
+                        </div>
+                    </div>
+
+                    <div className="info-row">
+                        <UserRound className="info-icon" size={22}/>
+                        <div>
+                        <span>Travel Agent</span>
+                        <strong>{booking.travelAgent}</strong>
+                        </div>
+                    </div>
+
                     </div>
 
                 </div>
 
-                <div className="voucher-image">
+                <div className="flight-box">
+                    <div className="flight-header">
+                    <Plane className="info-icon" size={22}/>
+                    <span>Flight Details</span>
+                    </div>
 
-                    <img
-                        src={voucherImage}
-                        alt=""
-                    />
+                    <p className="flight-text">
+                    {booking.flightDetails || "No flight details provided"}
+                    </p>
+                </div>
 
                 </div>
 
-            </div>
+            <div className="voucher-bottom">
 
-            <div className="voucher-footer">
-
-                <div>
-                    Thank you for choosing Tropical Ceylon Voyages.
-                    <br />
-                    We look forward to welcoming you!
-                </div>
-
-                <span>
-                    www.tropicalceylonvoyages.com
-                </span>
+                <img
+                    src={voucherBottom}
+                    alt=""
+                />
 
             </div>
 
