@@ -1,7 +1,22 @@
 import { useBooking } from "../../context/BookingContext";
 import "./Vouchers.scss";
+
 import voucherTopBg from "../../assets/images/voucher-top-bg.png";
 import voucherBottom from "../../assets/images/voucher-bottom-image.png";
+
+import { createHotelReservation } from "../../services/hotelReservationService";
+
+import PrintableVoucher from "../../components/vouchers/PrintableVoucher/PrintableVoucher";
+
+import { useEffect, useState } from "react";
+
+import { createPortal } from "react-dom";
+
+import {
+  getHotels,
+  getHotelBranches,
+} from "../../services/hotelService";
+
 import {
   Eye,
   UserRound,
@@ -15,28 +30,125 @@ import {
   CalendarCheck2,
   CalendarX2,
   MoonStar,
+  MapPin,
   MapPinned,
   MessageSquareText,
+  Star,
+  Printer
 } from "lucide-react";
 
 export default function Vouchers() {
-
     const { booking, setBooking } = useBooking();
+    
+    const [hotels, setHotels] = useState<any[]>([]);
+    
+    const [hotelBranches, setHotelBranches] = useState<any[]>([]);
 
+    const [hotelBookingReference, setHotelBookingReference] = useState("");
+    
     const formatDate = (date: string) => {
-
-        if (!date) return "";
-
+        if (!date) return "-";
+        
         return new Date(date).toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "short",
             year: "numeric",
         });
-
     };
+    
+    const isVoucherReady = 
+    !!booking.hotelName 
+    
+    useEffect(() => {
+        async function loadData() {
+            const hotelData = await getHotels();
+            setHotels(hotelData);
+        }
+        
+        loadData();
+    }, []);
+    
+    useEffect(() => {
+        async function loadBranches() {
+            if (!booking.hotelId) {
+                setHotelBranches([]);
+                return;
+            }
+
+        const branches = await getHotelBranches(booking.hotelId);
+
+        console.log("Branches loaded:", branches);
+
+        setHotelBranches(branches);
+        }
+        
+        loadBranches();
+    }, [booking.hotelId]);
+
+    const handleConfirm = async () => {
+        if (!booking.bookingId) {
+            alert("Booking ID is missing.");
+            return;
+        }
+
+        if (!booking.hotelId) {
+            alert("Please select a hotel.");
+            return;
+        }
+
+        if (!booking.hotelBranchId) {
+            alert("Please select a hotel branch.");
+            return;
+        }
+
+        if (!booking.checkIn || !booking.checkOut) {
+            alert("Please select the check-in and check-out dates.");
+            return;
+        }
+
+        if (booking.noOfRooms <= 0) {
+            alert("Please enter the number of rooms.");
+            return;
+        }
+
+        try {
+            await createHotelReservation({
+            booking_id: booking.bookingId,
+
+            hotel_id: booking.hotelId,
+            hotel_branch_id: booking.hotelBranchId,
+
+            hotel_booking_reference:
+                hotelBookingReference || undefined,
+
+            check_in: booking.checkIn,
+            check_out: booking.checkOut,
+
+            no_of_nights: booking.noOfNights,
+
+            room_type: booking.roomType || undefined,
+            no_of_rooms: booking.noOfRooms,
+            meal_plan: booking.mealPlan || undefined,
+
+            rating: booking.rating || undefined,
+
+            special_requests: booking.remarks || undefined,
+            });
+
+            alert("Hotel reservation saved successfully!");
+        } catch (error) {
+            console.error(
+            "Failed to save hotel reservation:",
+            error
+            );
+
+            alert("Failed to save hotel reservation.");
+        }
+        };
+    
 
     return (
-
+    <>
         <div className="vouchers-page">
 
             <div className="voucher-form-card">
@@ -57,23 +169,107 @@ export default function Vouchers() {
                   {/* HOTEL DETAILS */}
 
                     <div className="form-group full-width">
-                        <label>Select Hotel<span className="required">*</span></label>
+                    <label>
+                        Select Hotel<span className="required">*</span>
+                    </label>
 
-                        <select
-                            required
-                            value={booking.hotelName}
-                            onChange={(e) =>
-                                setBooking({
-                                    ...booking,
-                                    hotelName: e.target.value,
-                                })
-                            }
+                    <select
+                    required
+                    value={booking.hotelId ?? ""}
+                    onChange={(e) => {
+                        if (!e.target.value) {
+                        setBooking({
+                            ...booking,
+                            hotelId: null,
+                            hotelName: "",
+                            hotelBranchId: null,
+                            hotelBranch: "",
+                            hotelAddress: "",
+                        });
+
+                        return;
+                        }
+
+                        const hotelId = Number(e.target.value);
+
+                        const selectedHotel = hotels.find(
+                        (hotel) => hotel.hotel_id === hotelId
+                        );
+
+                        setBooking({
+                        ...booking,
+                        hotelId,
+                        hotelName: selectedHotel?.hotel_name || "",
+
+                        // changing hotel means previous branch is no longer valid
+                        hotelBranchId: null,
+                        hotelBranch: "",
+                        hotelAddress: "",
+                        });
+                    }}
+                    >
+                    <option value="">Select Hotel</option>
+
+                    {hotels.map((hotel) => (
+                        <option
+                        key={hotel.hotel_id}
+                        value={hotel.hotel_id}
                         >
-                            <option value="">Select Hotel</option>
-                            <option>Jetwing Blue</option>
-                            <option>Cinnamon Grand</option>
-                            <option>Heritance Kandalama</option>
-                            <option>Shangri-La Colombo</option>
+                        {hotel.hotel_name}
+                        </option>
+                    ))}
+                    </select>
+                    </div>
+
+                    <div className="form-group full-width">
+                    <label>
+                        Branch<span className="required">*</span>
+                    </label>
+
+                    <select
+                        required
+                        disabled={!booking.hotelId}
+                        value={booking.hotelBranchId ?? ""}
+                        onChange={(e) => {
+                            if (!e.target.value) {
+                            setBooking({
+                                ...booking,
+                                hotelBranchId: null,
+                                hotelBranch: "",
+                                hotelAddress: "",
+                            });
+
+                            return;
+                            }
+
+                            const branchId = Number(e.target.value);
+
+                            const selectedBranch = hotelBranches.find(
+                            (branch) => branch.branch_id === branchId
+                            );
+
+                            setBooking({
+                            ...booking,
+                            hotelBranchId: branchId,
+                            hotelBranch: selectedBranch?.branch_name || "",
+                            hotelAddress: selectedBranch?.hotel_address || "",
+                            });
+                        }}
+                        >
+                        <option value="">
+                            {booking.hotelId
+                            ? "Select Branch"
+                            : "Select Hotel First"}
+                        </option>
+
+                        {hotelBranches.map((branch) => (
+                            <option
+                            key={branch.branch_id}
+                            value={branch.branch_id}
+                            >
+                            {branch.branch_name}
+                            </option>
+                        ))}
                         </select>
                     </div>
 
@@ -89,6 +285,10 @@ export default function Vouchers() {
                         <label>Your Booking Reference (if any)</label>
                         <input
                             type="text"
+                            value={hotelBookingReference}
+                            onChange={(e) =>
+                            setHotelBookingReference(e.target.value)
+                            }
                         />
                     </div>
 
@@ -210,7 +410,43 @@ export default function Vouchers() {
                         </select>
                     </div>
 
-                    
+                    <div className="form-group full-width">
+                        <label>Rating</label>
+
+                        <div className="rating-input">
+                            {[1, 2, 3, 4, 5].map((value) => (
+                            <button
+                                key={value}
+                                type="button"
+                                className={`rating-star ${
+                                booking.rating >= value ? "active" : ""
+                                }`}
+                                onClick={() =>
+                                setBooking({
+                                    ...booking,
+                                    rating: booking.rating === value ? 0 : value,
+                                })
+                                }
+                                aria-label={`${value} star${value > 1 ? "s" : ""}`}
+                            >
+                                <Star
+                                size={26}
+                                fill={
+                                    booking.rating >= value
+                                    ? "currentColor"
+                                    : "none"
+                                }
+                                />
+                            </button>
+                            ))}
+
+                            <span className="rating-value">
+                            {booking.rating
+                                ? `${booking.rating}/5`
+                                : "Not rated"}
+                            </span>
+                        </div>
+                    </div>
 
                     <div className="form-group full-width">
 
@@ -232,11 +468,32 @@ export default function Vouchers() {
                 </div>
 
 
-                <button className="hotel-btn">
+                <div className="voucher-actions">
 
-                    Confirm
+                    <button
+                        className="hotel-btn"
+                        onClick={handleConfirm}
+                    >
+                        Confirm
+                    </button>
 
-                </button>
+                    <button
+                        className="print-voucher-btn"
+                        type="button"
+                        onClick={() => window.print()}
+                        disabled={!isVoucherReady}
+                    >
+                        <div className="print-btn-icon">
+                        <Printer size={19} />
+                        </div>
+
+                        <div className="print-btn-text">
+                        <strong>Print Voucher</strong>
+                        <span>Open printable reservation voucher</span>
+                        </div>
+                    </button>
+
+                </div>
 
             </div>
 
@@ -248,6 +505,8 @@ export default function Vouchers() {
                     </div>
                     <h2>Voucher Preview</h2>
                 </div>
+
+              {isVoucherReady ? (
 
               <div className="voucher-paper">
 
@@ -321,13 +580,13 @@ export default function Vouchers() {
                                 </div>
                             </div>
 
-                            <div className="info-row">
+                            {/* <div className="info-row">
                                 <UserRound className="info-icon" size={22} />
                                 <div>
                                     <span>Travel Agent</span>
                                     <strong>{booking.travelAgent}</strong>
                                 </div>
-                            </div>
+                            </div> */}
 
                         </div>
 
@@ -344,6 +603,14 @@ export default function Vouchers() {
                                 <div>
                                     <span>Hotel</span>
                                     <strong>{booking.hotelName || "-"}</strong>
+                                </div>
+                            </div>
+
+                            <div className="info-row">
+                                <MapPin className="info-icon" size={22} />
+                                <div>
+                                    <span>Branch</span>
+                                    <strong>{booking.hotelBranch || "-"}</strong>
                                 </div>
                             </div>
 
@@ -437,9 +704,36 @@ export default function Vouchers() {
 
               </div>
 
+              ) : (
+
+                <div className="voucher-placeholder">
+
+                    <h3>Voucher Preview</h3>
+
+                    <p>
+                        Fill in the details to generate the hotel voucher.
+                    </p>
+
+                </div>
+
+
+                )}
+
           </div>
 
         </div>
+
+    {/* PRINT VERSION - HIDDEN ON SCREEN */}
+    {createPortal(
+        <div className="print-only">
+            <PrintableVoucher
+            booking={booking}
+            hotelBookingReference={hotelBookingReference}
+            />
+        </div>,
+        document.body
+    )}
+    </>
 
     );
 

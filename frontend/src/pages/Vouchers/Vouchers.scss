@@ -278,6 +278,224 @@ tbody tr:hover {
   background: #b91c1c;
 }
 
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  min-height: 50px;
+
+  padding: 0 16px;
+
+  border: 1px solid #e4eaf2;
+  border-radius: 14px;
+
+  background: #fafbfd;
+}
+
+.rating-star {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #cbd5e1;
+
+  cursor: pointer;
+
+  transition:
+    transform .15s ease,
+    color .15s ease;
+}
+
+.rating-star:hover {
+  transform: scale(1.12);
+  color: #f6a223;
+}
+
+.rating-star.active {
+  color: #f6a223;
+}
+
+.rating-value {
+  margin-left: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #6b7280;
+}
+
+.print-voucher-btn {
+  width: 100%;
+  height: 54px;
+
+  margin-top: 12px;
+
+  border: 1px solid #118a8a;
+  border-radius: 14px;
+
+  background: white;
+
+  color: #118a8a;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.print-voucher-btn:hover {
+  background: #eefafa;
+}
+
+.voucher-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+
+/* PRINT VOUCHER BUTTON */
+
+.print-voucher-btn {
+  width: 100%;
+  min-height: 62px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 10px 16px;
+
+  border: 1px solid #d5e8ea;
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #f7fcfc,
+    #eef8f9
+  );
+
+  cursor: pointer;
+
+  text-align: left;
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease,
+    background .18s ease;
+}
+
+.print-voucher-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  border-color: #9ed5d7;
+
+  background: linear-gradient(
+    135deg,
+    #f2fbfb,
+    #e5f6f7
+  );
+
+  box-shadow:
+    0 8px 20px rgba(17, 138, 138, .10);
+}
+
+
+/* ICON */
+
+.print-btn-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #19a5a5,
+    #17618a
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 14px rgba(17, 138, 138, .18);
+}
+
+
+/* TEXT */
+
+.print-btn-text {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.print-btn-text strong {
+  color: #174663;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.print-btn-text span {
+  margin-top: 3px;
+
+  color: #7c909b;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* DISABLED */
+
+.print-voucher-btn:disabled {
+  cursor: not-allowed;
+
+  opacity: .55;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+.print-voucher-btn:disabled .print-btn-icon {
+  background: #b9c8ce;
+
+  box-shadow: none;
+}
+
+.print-voucher-btn:disabled {
+  cursor: not-allowed;
+
+  color: #aab8be;
+
+  border-color: #dbe4e7;
+
+  background: #f7f9fa;
+}
+
 /* Responsive */
 
 @media (max-width:1200px) {

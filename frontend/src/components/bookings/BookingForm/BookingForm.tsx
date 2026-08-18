@@ -2,6 +2,10 @@ import type { Booking } from "../../../types/Booking";
 import "./BookingForm.scss";
 import { generateBookingReference } from "../../../utils/generateBookingReference";
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { getTravelAgents } from "../../../services/travelAgentService";
+import { createBooking } from "../../../services/bookingService";
+import { nationalities } from "../../../data/nationalities";
 
 interface Props {
   booking: Booking;
@@ -13,6 +17,48 @@ export default function BookingForm({
   setBooking,
 }: Props) {
   const navigate = useNavigate();
+
+  const [travelAgents, setTravelAgents] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function loadData() {
+
+        const agentData = await getTravelAgents();
+        setTravelAgents(agentData);
+    }
+
+    loadData();
+  }, []);
+
+  const handleSaveBooking = async () => {
+    try {
+      const savedBooking = await createBooking({
+        booking_reference: booking.bookingReference,
+        guest_name: booking.guestName,
+        nationality: booking.nationality,
+        travel_agent_id: booking.travelAgentId,
+        adults: booking.adults,
+        children: booking.children,
+        arrival_date: booking.arrivalDate,
+        departure_date: booking.departureDate,
+        flight_details: booking.flightDetails,
+        remarks: booking.remarks,
+      });
+
+      setBooking((prev) => ({
+        ...prev,
+        bookingId: savedBooking.booking_id,
+      }));
+
+      alert("Booking saved successfully!");
+
+      return savedBooking;
+    } catch (err) {
+      console.error(err);
+      alert("Failed to save booking.");
+      throw err;
+    }
+  };
 
   return (
     <div className="booking-form-card">
@@ -45,24 +91,28 @@ export default function BookingForm({
           <select
             value={booking.nationality}
             onChange={(e) => {
-
               const nationality = e.target.value;
 
               setBooking({
-                  ...booking,
-                  nationality,
-                  bookingReference:
-                      generateBookingReference(nationality),
+                ...booking,
+                nationality,
+                bookingReference:
+                  generateBookingReference(nationality),
               });
-
-          }}
+            }}
           >
-            <option value="">Select Nationality</option>
-            <option>IN</option>
-            <option>UK</option>
-            <option>AU</option>
-            <option>DE</option>
-            <option>FR</option>
+            <option value="">
+              Select Nationality
+            </option>
+
+            {nationalities.map((nationality) => (
+              <option
+                key={nationality.code}
+                value={nationality.code}
+              >
+                {nationality.name} ({nationality.code})
+              </option>
+            ))}
           </select>
         </div>
 
@@ -183,16 +233,28 @@ export default function BookingForm({
         <div className="form-group full-width">
             <label>Travel Agent</label>
 
-            <input
-                type="text"
-                value={booking.travelAgent}
-                onChange={(e)=>
-                    setBooking({
-                        ...booking,
-                        travelAgent:e.target.value
-                    })
+            <select
+                value={booking.travelAgentId ?? ""}
+                onChange={(e) =>
+                  setBooking({
+                    ...booking,
+                    travelAgentId: e.target.value
+                      ? Number(e.target.value)
+                      : null,
+                  })
                 }
-            />
+            >
+                <option value="">Select Travel Agent</option>
+
+                {travelAgents.map((agent) => (
+                    <option
+                        key={agent.agent_id}
+                        value={agent.agent_id}
+                    >
+                        {agent.agent_name}
+                    </option>
+                ))}
+            </select>
         </div>
 
         </div>
@@ -201,8 +263,7 @@ export default function BookingForm({
 
       <button
         className="hotel-btn"
-        onClick={() => {
-
+        onClick={async () => {
           if (
             !booking.bookingReference ||
             !booking.guestName ||
@@ -214,7 +275,11 @@ export default function BookingForm({
             return;
           }
 
-          navigate("/vouchers");
+          const saved = await handleSaveBooking();
+
+          if (saved) {
+            navigate("/vouchers");
+          }
         }}
       >
         Book Hotel

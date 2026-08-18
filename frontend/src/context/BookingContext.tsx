@@ -9,6 +9,7 @@ interface BookingContextType {
 const BookingContext = createContext<BookingContextType | null>(null);
 
 const emptyBooking: Booking = {
+  bookingId: null,
   bookingReference: "",
   nationality: "",
   arrivalDate: "",
@@ -21,10 +22,14 @@ const emptyBooking: Booking = {
   children: 0,
 
   flightDetails: "",
-  travelAgent: "",
+  // travelAgent: "",
 
+  hotelId:null,
   hotelName: "",
   hotelAddress: "",
+  hotelBranchId: null,
+  hotelBranch: "",
+  
   roomType: "",
   mealPlan: "",
   checkIn: "",
@@ -32,6 +37,8 @@ const emptyBooking: Booking = {
   remarks: "",
   noOfNights: 0,
   noOfRooms: 0,
+  travelAgentId: null,
+  rating: 0
 };
 
 export function BookingProvider({

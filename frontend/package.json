@@ -16,6 +16,7 @@
     "@mui/icons-material": "^9.2.0",
     "@mui/material": "^9.2.0",
     "@mui/x-date-pickers": "^9.10.1",
+    "@supabase/supabase-js": "^2.112.0",
     "axios": "^1.19.0",
     "dayjs": "^1.11.21",
     "lucide-react": "^1.28.0",

@@ -3,80 +3,187 @@ import {
   Menu,
   ChevronDown,
   UserCircle2,
+  LogOut,
 } from "lucide-react";
 
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+
+import { signOut } from "../../../services/authService";
+import { supabase } from "../../../lib/supabase";
+
+import { useAuth } from "../../../context/AuthContext";
 
 import "./Topbar.scss";
 
 export default function Topbar() {
+  const location = useLocation();
+  const navigate = useNavigate();
 
-    const location = useLocation();
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [userName, setUserName] = useState("User");
+  const [userEmail, setUserEmail] = useState("");
 
-    const pageTitles: Record<string,string> = {
+  const { user, profile } = useAuth();
 
-        "/dashboard":"Dashboard",
-        "/bookings":"Send Voucher",
-        "/vouchers":"Send Voucher to Hotel",
-        "/customers":"Customers",
-        "/reports":"Reports",
-        "/payments":"Payments",
-        "/tours":"Tours",
-        "/settings":"Settings",
-        "/enquiries":"Enquiries",
+  const profileRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    const loadUser = async () => {
+      const {
+        data: { user },
+        error,
+      } = await supabase.auth.getUser();
+
+      if (error) {
+        console.error("Failed to load user:", error);
+        return;
+      }
+
+      if (!user) return;
+
+      setUserEmail(user.email ?? "");
+
+      const metadataName =
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name;
+
+
+      if (metadataName) {
+        setUserName(metadataName);
+      } else if (user.email) {
+        setUserName(
+          user.email
+            .split("@")[0]
+            .replace(/[._-]/g, " ")
+        );
+      }
     };
 
-    return (
+    loadUser();
+  }, []);
 
-        <header className="topbar">
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
+        setProfileOpen(false);
+      }
+    };
 
-            <div className="wave"></div>
+    document.addEventListener("mousedown", handleClickOutside);
 
-            <div className="left">
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+    };
+  }, []);
 
-                <button className="menu-btn">
+  const handleLogout = async () => {
+    try {
+      await signOut();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
-                    <Menu size={28}/>
+  const pageTitles: Record<string, string> = {
+    "/dashboard": "Dashboard",
+    "/bookings": "Send Voucher",
+    "/vouchers": "Send Voucher to Hotel",
+    "/customers": "Customers",
+    "/reports": "Reports",
+    "/payments": "Payments",
+    "/tours": "Tours",
+    "/settings": "Settings",
+    "/enquiries": "Enquiries",
+  };
 
-                </button>
+  return (
+    <header className="topbar">
+      <div className="wave"></div>
 
-                <h1>
+      <div className="left">
+        <button className="menu-btn">
+          <Menu size={28} />
+        </button>
 
-                    {pageTitles[location.pathname]}
+        <h1>{pageTitles[location.pathname]}</h1>
+      </div>
 
-                </h1>
+      <div className="right">
+        <button className="bell">
+          <Bell size={21} />
+        </button>
 
+        <div
+          className="profile-wrapper"
+          ref={profileRef}
+        >
+          <div
+            className="profile"
+            onClick={() =>
+              setProfileOpen((prev) => !prev)
+            }
+          >
+            <UserCircle2 size={44} />
+
+            <div className="profile-info">
+              <strong>{profile?.username || userName} </strong>
+              <span>{userEmail}</span>
             </div>
 
-            <div className="right">
+            <ChevronDown
+              size={18}
+              className={`profile-chevron ${
+                profileOpen ? "open" : ""
+              }`}
+            />
+          </div>
 
-                <button className="bell">
+          {profileOpen && (
+            <div className="profile-dropdown">
 
-                    <Bell size={21}/>
-
-                </button>
-
-                <div className="profile">
-
-                    <UserCircle2 size={44}/>
-
-                    <div>
-
-                        <strong>Admin User</strong>
-
-                        <span>Administrator</span>
-
-                    </div>
-
-                    <ChevronDown size={18}/>
-
+                <div className="profile-dropdown-user">
+                <div className="dropdown-avatar">
+                    <UserCircle2 size={34} />
                 </div>
 
+                {/* <div className="dropdown-user-text">
+                    <strong>{userName}</strong>
+                    <span>{userEmail}</span>
+                </div> */}
+                <div className="dropdown-user-text">
+                    <strong>{profile?.first_name} {profile?.last_name}</strong>
+                    <span>{userEmail}</span>
+                </div>
+                </div>
+
+                <div className="profile-dropdown-divider" />
+
+                <button
+                className="logout-option"
+                onClick={handleLogout}
+                >
+                <div className="logout-icon">
+                    <LogOut size={18} />
+                </div>
+
+                <div className="logout-text">
+                    <strong>Logout</strong>
+                    <span>Sign out of your account</span>
+                </div>
+                </button>
+
             </div>
-
-        </header>
-
-    );
-
+            )}
+        </div>
+      </div>
+    </header>
+  );
 }

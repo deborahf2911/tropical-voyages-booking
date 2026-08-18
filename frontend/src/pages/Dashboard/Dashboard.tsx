@@ -1,95 +1,149 @@
 import "./Dashboard.scss";
-import { Search, Filter } from "lucide-react";
 import heroImage from "../../assets/images/hero-card.png";
-import { useNavigate } from "react-router-dom";
 
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+import { getBookings } from "../../services/bookingService";
+import { supabase } from "../../lib/supabase";
+
+import { useAuth } from "../../context/AuthContext";
 
 export default function Dashboard() {
-  
+
   const navigate = useNavigate();
+
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [userName, setUserName] = useState("");
+
+  const { profile } = useAuth();
+
+  useEffect(() => {
+    loadBookings();
+    loadUser();
+  }, []);
+
+  const loadBookings = async () => {
+    try {
+      const data = await getBookings();
+      setBookings(data);
+    } catch (error) {
+      console.error("Failed to load bookings:", error);
+    }
+  };
+
+  const loadUser = async () => {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      setUserName("User");
+      return;
+    }
+
+    // Google login normally provides full_name/name
+    const name =
+      profile?.first_name || "User";
+
+    setUserName(name);
+  };
+
+  const formatDate = (date: string) => {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
 
   return (
     <div className="dashboard-page">
 
+      {/* HERO CARD */}
+
       <div className="hero-card">
+
         <img
           src={heroImage}
-          alt="Card image"
+          alt="Tropical Ceylon Voyages"
           className="hero-bg"
         />
 
         <div className="hero-content">
-          <span className="welcome">Welcome back,</span>
 
-          <h1>Admin User</h1>
+          <span className="welcome">
+            Welcome back,
+          </span>
+
+          <h1>
+            {userName || "Loading..."}
+          </h1>
 
           <p>
             Here's what's happening with your bookings today.
           </p>
 
-          <button className="hero-btn">
+          <button
+            className="hero-btn"
+            onClick={() => navigate("/bookings")}
+          >
             Create New Booking
           </button>
+
         </div>
+
       </div>
+
+
+      {/* BOOKINGS TABLE */}
 
       <div className="bookings-table-card">
 
         <table>
 
           <thead>
-
             <tr>
-
               <th>Tour ID</th>
-
               <th>Booking Name</th>
-
               <th>Arrival Date</th>
-
               <th>Departure Date</th>
-
             </tr>
-
           </thead>
 
           <tbody>
 
-            <tr>
+            {bookings.map((booking) => (
 
-              <td>TCV-UK-234356</td>
+              <tr
+                key={booking.booking_id}
+                // onClick={() =>
+                //   navigate(`/vouchers/${booking.booking_id}`)
+                // }
+                // style={{ cursor: "pointer" }}
+              >
 
-              <td>Debz</td>
+                <td>
+                  {booking.booking_reference}
+                </td>
 
-              <td>30 Jul 2026</td>
+                <td>
+                  {booking.guest_name}
+                </td>
 
-              <td>18 Aug 2026</td>
+                <td>
+                  {formatDate(booking.arrival_date)}
+                </td>
 
-            </tr>
+                <td>
+                  {formatDate(booking.departure_date)}
+                </td>
 
-            <tr>
+              </tr>
 
-              <td>TCV-IN-214563</td>
-
-              <td>John Smith</td>
-
-              <td>12 Aug 2026</td>
-
-              <td>20 Aug 2026</td>
-
-            </tr>
-
-            <tr>
-
-              <td>TCV-AU-562114</td>
-
-              <td>Emily Brown</td>
-
-              <td>22 Aug 2026</td>
-
-              <td>28 Aug 2026</td>
-
-            </tr>
+            ))}
 
           </tbody>
 

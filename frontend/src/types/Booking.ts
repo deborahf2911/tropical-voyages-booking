@@ -1,4 +1,5 @@
 export interface Booking {
+  bookingId: number | null;
   bookingReference: string;
   nationality: string;
   arrivalDate: string;
@@ -10,10 +11,14 @@ export interface Booking {
   children: number;
 
   flightDetails: string;
-  travelAgent: string;
+  // travelAgent: string;
 
+  hotelId: number | null;
   hotelName: string;
+  hotelBranchId: number | null;
+  hotelBranch: string;
   hotelAddress: string;
+  
   roomType: string;
   mealPlan: string;
   checkIn: string;
@@ -21,4 +26,7 @@ export interface Booking {
   remarks: string;
   noOfNights: number;
   noOfRooms: number;
+
+  travelAgentId: number | null;
+  rating: number;
 }

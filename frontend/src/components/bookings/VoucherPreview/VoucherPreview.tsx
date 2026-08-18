@@ -1,9 +1,10 @@
 import type { Booking } from "../../../types/Booking";
-import logo from "../../../assets/images/tropical-ceylon-logo.png";
-import logo2 from "../../../assets/images/voucher-image.jpg";
 // import voucherImage from "../../../assets/images/voucher-image.jpg";
 import voucherTopBg from "../../../assets/images/voucher-top-bg.png";
 import voucherBottom from "../../../assets/images/voucher-bottom-image.png";
+import { useEffect, useState } from "react";
+import { getTravelAgentById } from "../../../services/travelAgentService";
+
 import {
   Eye,
   UserRound,
@@ -20,6 +21,9 @@ interface Props {
 }
 
 export default function VoucherPreview({ booking }: Props) {
+    const [travelAgentName, setTravelAgentName] = useState("");
+
+
     const isVoucherReady =
         booking.bookingReference &&
         booking.guestName &&
@@ -28,12 +32,32 @@ export default function VoucherPreview({ booking }: Props) {
         booking.departureDate &&
         booking.adults > 0;
 
-    const formatDate = (date: string) =>
-    new Date(date).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-    });
+    const formatDate = (date: string) => {
+        if (!date) return "-";
+
+        return new Date(date).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        });
+    };
+
+    useEffect(() => {
+    async function loadTravelAgent() {
+        if (!booking.travelAgentId) {
+        setTravelAgentName("");
+        return;
+        }
+
+        const agent = await getTravelAgentById(
+        booking.travelAgentId
+        );
+
+        setTravelAgentName(agent?.agent_name || "");
+    }
+
+    loadTravelAgent();
+    }, [booking.travelAgentId]);
     return (
         <div className="preview-card">
         <div className="preview-title">
@@ -123,7 +147,7 @@ export default function VoucherPreview({ booking }: Props) {
                         <UserRound className="info-icon" size={22}/>
                         <div>
                         <span>Travel Agent</span>
-                        <strong>{booking.travelAgent}</strong>
+                        <strong>{travelAgentName || "-"}</strong>
                         </div>
                     </div>
 
