@@ -3,9 +3,8 @@ import type { Booking } from "../../../types/Booking";
 import voucherLogo from "../../../assets/images/voucher-logo.png";
 import voucherWordmark from "../../../assets/images/voucher-wordmark.png";
 import voucherFooterStrip from "../../../assets/images/voucher-footer-strip.png";
-import {
-  getNationalityName,
-} from "../../../data/nationalities";
+
+import { getNationalityName } from "../../../data/nationalities";
 
 import "./PrintableVoucher.scss";
 
@@ -14,9 +13,7 @@ interface Props {
   hotelBookingReference?: string;
 }
 
-export default function PrintableVoucher({
-  booking,
-}: Props) {
+export default function PrintableVoucher({ booking }: Props) {
   const formatDate = (date: string) => {
     if (!date) return "-";
 
@@ -32,81 +29,75 @@ export default function PrintableVoucher({
   return (
     <div className="print-voucher">
 
-      {/* HEADER */}
+      {/* =====================================================
+          HEADER
+      ===================================================== */}
 
-      <div className="official-voucher-header">
+      <header className="voucher-header">
 
-        <div className="official-brand-block">
+        <div className="voucher-brand-row">
+          <img
+            src={voucherLogo}
+            alt="Tropical Ceylon Voyages"
+            className="voucher-logo"
+          />
 
-          <div className="official-brand-row">
-
-            <img
-              src={voucherLogo}
-              alt="Tropical Ceylon Voyages"
-              className="official-logo"
-            />
-
-            <img
-              src={voucherWordmark}
-              alt="Tropical Ceylon Voyages"
-              className="official-wordmark"
-            />
-
-          </div>
-
-          <div className="official-company-info">
-
-            <p>
-              No.154/22, Poorwarama Road, Kirulapone, Colombo 05
-            </p>
-
-            <p>
-              ops@tropicalceylonvoyages.com
-              <span className="company-divider"> | </span>
-              accounts@tropicalceylonvoyages.com
-            </p>
-
-            <p className="official-website">
-              www.tropicalceylonvoyages.com
-            </p>
-
-          </div>
-
+          <img
+            src={voucherWordmark}
+            alt="Tropical Ceylon Voyages"
+            className="voucher-wordmark"
+          />
         </div>
 
-        <div className="official-reg">
+        <div className="voucher-company-info">
+          <p>No.154/22, Poorwarama Road, Kirulapone, Colombo 05</p>
+
+          <p>
+            ops@tropicalceylonvoyages.com
+            <span> | </span>
+            accounts@tropicalceylonvoyages.com
+          </p>
+
+          <p className="voucher-website">
+            www.tropicalceylonvoyages.com
+          </p>
+        </div>
+
+        <div className="voucher-registration">
           Reg: PV00344668
         </div>
 
-      </div>
+      </header>
 
 
-      {/* TITLE */}
+      {/* =====================================================
+          TITLE
+      ===================================================== */}
 
-      <div className="official-title">
+      <div className="voucher-title">
         RESERVATION VOUCHER
       </div>
 
 
-      {/* BOOKING DETAILS */}
+      {/* =====================================================
+          BOOKING DETAILS
+      ===================================================== */}
 
-      <div className="official-details">
+      <section className="voucher-details">
 
-        <div className="official-row two-col">
+        <div className="detail-row detail-two-column">
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>TOUR ID:</span>
             <strong>{booking.bookingReference || "-"}</strong>
           </div>
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>NATIONALITY:</span>
 
             <strong>
               {booking.nationality
-                ? getNationalityName(
-                    booking.nationality
-                  ).toUpperCase()
+                ? getNationalityName(booking.nationality).toUpperCase()
                 : "-"}
             </strong>
           </div>
@@ -114,9 +105,9 @@ export default function PrintableVoucher({
         </div>
 
 
-        <div className="official-row">
+        <div className="detail-row">
 
-          <div className="official-field full">
+          <div className="detail-field detail-full">
             <span>BOOKING NAME:</span>
             <strong>{booking.guestName || "-"}</strong>
           </div>
@@ -124,26 +115,26 @@ export default function PrintableVoucher({
         </div>
 
 
-        <div className="official-row pax-row">
+        <div className="detail-row pax-row">
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>NO.OF PAX:</span>
             <strong>{booking.pax || 0} PAX</strong>
           </div>
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>ADULTS:</span>
             <strong>{booking.adults || 0}</strong>
           </div>
 
-          <div className="children-age-field">
+          <div className="children-details">
 
-            <div className="children-age-line">
+            <div>
               <span>CHILDREN:</span>
               <strong>{booking.children || 0}</strong>
             </div>
 
-            <div className="children-age-line">
+            <div>
               <span>AGE:</span>
               <strong></strong>
             </div>
@@ -153,33 +144,32 @@ export default function PrintableVoucher({
         </div>
 
 
-        <div className="official-row">
+        <div className="detail-row">
 
-          <div className="official-field full">
+          <div className="detail-field detail-full">
             <span>HOTEL NAME:</span>
 
             <strong>
               {booking.hotelName || "-"}
-
               {booking.hotelBranch
                 ? ` - ${booking.hotelBranch}`
                 : ""}
             </strong>
-
           </div>
 
         </div>
 
 
-        <div className="official-row two-col">
+        <div className="detail-row detail-two-column">
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>CHECK IN DATE:</span>
             <strong>{formatDate(booking.checkIn)}</strong>
           </div>
 
-          <div className="official-field">
+          <div className="detail-field">
             <span>NO OF NIGHTS:</span>
+
             <strong>
               {String(booking.noOfNights || 0).padStart(2, "0")}
             </strong>
@@ -188,79 +178,96 @@ export default function PrintableVoucher({
         </div>
 
 
-        <div className="official-row">
+        <div className="detail-row">
 
-          <div className="official-field full">
+          <div className="detail-field detail-full">
             <span>CHECKOUT DATE:</span>
             <strong>{formatDate(booking.checkOut)}</strong>
           </div>
 
         </div>
 
-      </div>
+      </section>
 
 
-      {/* ROOM DETAILS */}
+      {/* =====================================================
+          ROOM DETAILS
+      ===================================================== */}
 
-      <div className="official-section-heading">
-        ROOM DETAILS
-      </div>
+      <section className="voucher-section room-section">
 
-      {/* EMPTY ROW UNDER ROOM DETAILS */}
-      <div className="official-empty-row"></div>
+        <div className="voucher-section-title">
+          ROOM DETAILS
+        </div>
 
-      <table className="official-room-table">
+        <div className="voucher-blank-row" />
 
-        <thead>
-          <tr>
-            <th>ROOM TYPE</th>
-            <th>MEAL BASIS</th>
-            <th>OCCUPANCY</th>
-            <th>NO OF ROOMS</th>
-          </tr>
-        </thead>
+        <table className="room-table">
 
-        <tbody>
-          <tr>
-            <td>{booking.roomType || "-"}</td>
-            <td>{booking.mealPlan || "-"}</td>
-            <td>{booking.roomType || "-"}</td>
-            <td>{booking.noOfRooms || 0}</td>
-          </tr>
-        </tbody>
+          <thead>
+            <tr>
+              <th>ROOM TYPE</th>
+              <th>MEAL BASIS</th>
+              <th>OCCUPANCY</th>
+              <th>NO OF ROOMS</th>
+            </tr>
+          </thead>
 
-      </table>
+          <tbody>
+            <tr>
+              <td>{booking.roomType || "-"}</td>
+              <td>{booking.mealPlan || "-"}</td>
+              <td>{booking.roomType || "-"}</td>
+              <td>{booking.noOfRooms || 0}</td>
+            </tr>
+          </tbody>
 
+        </table>
 
-      {/* EMPTY ROW BEFORE BILLING */}
-      <div className="official-empty-row"></div>
+        <div className="voucher-blank-row" />
 
-
-      {/* BILLING */}
-
-      <div className="official-section-heading">
-        BILLING INSTRUCTIONS
-      </div>
-
-      <div className="official-billing">
-        -
-      </div>
+      </section>
 
 
-      {/* SPECIAL REMARKS */}
+      {/* =====================================================
+          BILLING
+      ===================================================== */}
 
-      <div className="official-section-heading">
-        SPECIAL REMARKS
-      </div>
+      <section className="voucher-section billing-section">
 
-      <div className="official-special-bar">
-        {booking.remarks || ""}
-      </div>
+        <div className="voucher-section-title">
+          BILLING INSTRUCTIONS
+        </div>
+
+        <div className="billing-content">
+          -
+        </div>
+
+      </section>
 
 
-      {/* CONFIRMATION */}
+      {/* =====================================================
+          SPECIAL REMARKS
+      ===================================================== */}
 
-      <div className="official-confirmation">
+      <section className="voucher-section remarks-section">
+
+        <div className="voucher-section-title">
+          SPECIAL REMARKS
+        </div>
+
+        <div className="remarks-content">
+          {booking.remarks || ""}
+        </div>
+
+      </section>
+
+
+      {/* =====================================================
+          CONFIRMATION
+      ===================================================== */}
+
+      <section className="voucher-confirmation">
 
         <p>
           Above arrangement is confirmed on the telephone by Ajav to Shaminthe
@@ -273,19 +280,21 @@ export default function PrintableVoucher({
           </strong>
         </p>
 
-      </div>
+      </section>
 
 
-      {/* FOOTER STRIP */}
+      {/* =====================================================
+          FOOTER
+      ===================================================== */}
 
-      <div className="official-footer-strip">
+      <footer className="voucher-footer">
 
         <img
           src={voucherFooterStrip}
           alt=""
         />
 
-      </div>
+      </footer>
 
     </div>
   );
