@@ -1,0 +1,88 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100%;
+}
+
+.settings-header {
+  padding: 18px 0;
+}
+
+.settings-header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #114A73;
+}
+
+.settings-header p {
+  margin-top: 8px;
+  color: #6F8A99;
+  font-size: 15px;
+}
+
+.settings-section {
+  background: #fff;
+  border: 1px solid #DCECEF;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .05);
+  max-width: 850px;
+}
+
+.settings-section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.settings-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #E8F7F7;
+  color: #0E8E99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.settings-section h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #114A73;
+}
+
+.settings-description {
+  color: #6F8A99;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 16px 0 22px;
+}
+
+.settings-primary-btn {
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #18B5B2, #144C79);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.settings-primary-btn:hover {
+  opacity: .92;
+  transform: translateY(-1px);
+}
+
+.settings-message {
+  margin-top: 14px;
+  color: #C0392B;
+  font-size: 14px;
+}

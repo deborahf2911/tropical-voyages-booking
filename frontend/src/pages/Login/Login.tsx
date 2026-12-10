@@ -59,7 +59,7 @@ export default function Login() {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              mb: 3,
+              mb: 2,
             }}
           >
             <img
@@ -72,7 +72,7 @@ export default function Login() {
               variant="h5"
               sx={{
                 fontWeight: 700,
-                mt: 2,
+                mt: 0,
               }}
             >
               Tropical Ceylon Voyages

@@ -1,0 +1,139 @@
+.booking-details-page {
+  padding: 28px 32px;
+  min-height: 100%;
+  color: #263238;
+
+  .booking-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #183b35;
+    }
+
+    p {
+      margin: 0;
+      color: #718078;
+      font-size: 14px;
+    }
+  }
+
+  .booking-details-card,
+  .booking-vouchers-section {
+    background: #fff;
+    border: 1px solid #e8eeeb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(25, 55, 45, 0.04);
+
+    h2 {
+      margin: 0 0 22px;
+      color: #183b35;
+      font-size: 18px;
+      font-weight: 650;
+    }
+  }
+
+  .booking-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 28px;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+
+      span {
+        color: #82908a;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      strong {
+        color: #293b35;
+        font-size: 14px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .booking-details-full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .booking-vouchers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+
+    h2 {
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin: 0;
+      color: #82908a;
+      font-size: 13px;
+    }
+
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 11px 17px;
+      background: #1d5548;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #164438;
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .booking-details-page {
+    .booking-details-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .booking-details-page {
+    padding: 20px 16px;
+
+    .booking-details-header {
+      margin-bottom: 20px;
+    }
+
+    .booking-details-card,
+    .booking-vouchers-section {
+      padding: 18px;
+    }
+
+    .booking-details-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .booking-vouchers-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+}

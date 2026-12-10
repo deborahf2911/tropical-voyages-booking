@@ -24,7 +24,7 @@ export default function Topbar() {
   const [userName, setUserName] = useState("User");
   const [userEmail, setUserEmail] = useState("");
 
-  const { user, profile } = useAuth();
+  const { profile } = useAuth();
 
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -94,7 +94,7 @@ export default function Topbar() {
 
   const pageTitles: Record<string, string> = {
     "/dashboard": "Dashboard",
-    "/bookings": "Send Voucher",
+    "/bookings": "Booking Details",
     "/vouchers": "Send Voucher to Hotel",
     "/customers": "Customers",
     "/reports": "Reports",

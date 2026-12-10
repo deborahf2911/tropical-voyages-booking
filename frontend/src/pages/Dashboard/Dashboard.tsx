@@ -88,7 +88,16 @@ export default function Dashboard() {
 
           <button
             className="hero-btn"
-            onClick={() => navigate("/bookings")}
+            onClick={() =>
+              navigate(
+                "/bookings",
+                {
+                  state: {
+                    newBooking: true,
+                  },
+                }
+              )
+            }
           >
             Create New Booking
           </button>
@@ -119,10 +128,8 @@ export default function Dashboard() {
 
               <tr
                 key={booking.booking_id}
-                // onClick={() =>
-                //   navigate(`/vouchers/${booking.booking_id}`)
-                // }
-                // style={{ cursor: "pointer" }}
+                onClick={() => navigate(`/bookings/${booking.booking_id}`)}
+                style={{ cursor: "pointer" }}
               >
 
                 <td>

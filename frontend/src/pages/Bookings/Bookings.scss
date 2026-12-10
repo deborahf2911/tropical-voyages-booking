@@ -1,141 +1,276 @@
-.bookings-page{
-
-    display:grid;
+.bookings-page {
+    display: grid;
 
     grid-template-columns:
+        44%
+        56%;
 
-    44%
-    56%;
+    gap: 24px;
 
-    gap:24px;
-
-    position:relative;
-
+    position: relative;
 }
 
-.bookings-page::before{
+.bookings-page::before {
+    content: "";
 
-    content:"";
+    position: absolute;
 
-    position:absolute;
-
-    inset:0;
+    inset: 0;
 
     background:
+        url("../../assets/images/background-pattern.png")
+        center
+        center;
 
-    url("../../assets/images/background-pattern.png")
-    center
-    center;
+    background-size: cover;
 
-    background-size:cover;
+    opacity: .06;
 
-    opacity:.06;
-
-    pointer-events:none;
-
+    pointer-events: none;
 }
+
+
+/* =========================================================
+   LEFT BOOKING SECTION
+   ========================================================= */
+
+.booking-form-section {
+    position: relative;
+    z-index: 2;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SERVICE PAGE HEADING
+   ========================================================= */
+
+.service-page-heading {
+    margin-bottom: 24px;
+    padding-top: 2px;
+}
+
+.service-page-heading span {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    color: #009A9A;
+}
+
+.service-page-heading h1 {
+    margin: 0;
+
+    font-size: 30px;
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: #0B456F;
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
 
 .booking-form-card,
-.preview-card{
+.preview-card {
+    position: relative;
 
-    position:relative;
+    z-index: 2;
 
-    z-index:2;
+    background: white;
 
-    background:white;
+    border-radius: 22px;
 
-    border-radius:22px;
+    border: 1px solid #DCE8EE;
 
-    border:1px solid #DCE8EE;
-
-    padding:22px;
+    padding: 22px;
 
     box-shadow:
-
-    0 12px 35px rgba(0,0,0,.05);
-
+        0 12px 35px rgba(0, 0, 0, .05);
 }
 
-.page{
 
-    background:#F6F8FB;
+.page {
+    background: #F6F8FB;
 
-    min-height:100vh;
+    min-height: 100vh;
 
-    padding:28px;
+    padding: 28px;
 }
+
+
+/* =========================================================
+   BOOKING HEADER
+   ========================================================= */
+
+.booking-header {
+    margin-bottom: 28px;
+}
+
+.booking-header span {
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    color: #009A9A;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
     gap: 16px;
 }
 
+
 .form-group {
     display: flex;
+
     flex-direction: column;
 }
 
+
 .form-group label {
     font-size: 13px;
+
     font-weight: 600;
+
     color: #374151;
+
     margin-bottom: 7px;
 }
+
 
 .form-group input,
 .form-group select {
     width: 100%;
+
     height: 42px;
+
     padding: 0 14px;
-    border: 1px solid #D7DFE8;
+
+    border:
+        1px solid
+        #D7DFE8;
+
     border-radius: 8px;
+
     background: #FFFFFF;
+
     font-size: 14px;
+
     box-sizing: border-box;
+
     transition: .2s;
 }
+
 
 .form-group input:focus,
 .form-group select:focus {
     outline: none;
+
     border-color: #1D5EA8;
-    box-shadow: 0 0 0 3px rgba(29,94,168,.08);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(29, 94, 168, .08);
 }
+
 
 .full-width {
-    grid-column: 1 / -1;
+    grid-column:
+        1 / -1;
 }
 
+
+/* =========================================================
+   THREE COLUMN ROW
+   ========================================================= */
+
 .triple-row {
-    grid-column: 1 / -1;
+    grid-column:
+        1 / -1;
+
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
     gap: 16px;
 }
 
+
+/* =========================================================
+   BUTTON
+   ========================================================= */
+
 .hotel-btn {
     width: 100%;
+
     margin-top: 22px;
+
     height: 46px;
+
     border: none;
+
     border-radius: 8px;
+
     background: #1D5EA8;
+
     color: #FFFFFF;
+
     font-size: 15px;
+
     font-weight: 600;
+
     cursor: pointer;
+
     transition: .2s;
 }
+
 
 .hotel-btn:hover {
     background: #184F8D;
 }
 
+
+/* =========================================================
+   PREVIEW
+   ========================================================= */
+
 .preview-card {
     display: flex;
+
     flex-direction: column;
 }
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 1200px) {
 
@@ -150,10 +285,23 @@
 
 }
 
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
 @media (max-width: 768px) {
 
     .bookings-page {
         gap: 20px;
+    }
+
+    .service-page-heading {
+        margin-bottom: 18px;
+    }
+
+    .service-page-heading h1 {
+        font-size: 26px;
     }
 
     .form-grid {
@@ -162,6 +310,7 @@
 
     .triple-row {
         grid-template-columns: 1fr;
+
         gap: 16px;
     }
 

@@ -1,16 +1,15 @@
+
 /* =========================================================
    TROPICAL CEYLON RESERVATION VOUCHER
-   DISPLAY FIXED / PRINT PRESERVED
+   SCREEN DISPLAY PRESERVED / VOUCHER-ONLY PRINT
    ========================================================= */
 
 $teal: #159a9a;
 $black: #111111;
 $yellow: #fff200;
 
-/* consistent screen line thickness */
 $line: 2px;
 $teal-line: 2px;
-
 
 /* =========================================================
    GENERAL
@@ -27,7 +26,6 @@ $teal-line: 2px;
   box-sizing: border-box;
 }
 
-
 /* =========================================================
    OUTER VOUCHER
    ========================================================= */
@@ -35,17 +33,14 @@ $teal-line: 2px;
 .print-voucher {
   width: 153mm;
   max-width: 153mm;
-
   margin: 0 auto;
 
   background: #ffffff;
   color: $black;
-
   font-family: Arial, Helvetica, sans-serif;
 
   border: $teal-line solid $teal;
 }
-
 
 /* =========================================================
    HEADER
@@ -53,9 +48,7 @@ $teal-line: 2px;
 
 .voucher-header {
   position: relative;
-
   min-height: 58mm;
-
   padding: 2.5mm 3mm 1.5mm;
 
   border: 0;
@@ -64,33 +57,26 @@ $teal-line: 2px;
 
 .voucher-brand-row {
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   width: 100%;
-
   gap: 2mm;
 }
 
 .voucher-logo {
   display: block;
-
   width: 38mm;
   height: 40mm;
 
   object-fit: fill;
   object-position: center;
-
   flex-shrink: 0;
 }
 
 .voucher-wordmark {
   display: block;
-
   width: 91mm;
   max-width: none;
-
   height: auto;
 
   object-fit: contain;
@@ -98,18 +84,14 @@ $teal-line: 2px;
 
 .voucher-company-info {
   width: 100%;
-
   margin-top: -7mm;
   padding-left: 31mm;
-
   text-align: center;
 }
 
 .voucher-company-info p {
   margin: 0.35mm 0;
-
   color: $black;
-
   font-size: 8pt;
   line-height: 1.1;
 }
@@ -120,25 +102,20 @@ $teal-line: 2px;
 
 .voucher-company-info .voucher-website {
   color: #183aa5;
-
   font-size: 8pt;
   font-weight: 600;
 }
 
 .voucher-registration {
   position: absolute;
-
   right: 0.5mm;
   bottom: 1mm;
 
   color: $teal;
-
   font-size: 8pt;
   font-weight: 700;
-
   white-space: nowrap;
 }
-
 
 /* =========================================================
    RESERVATION VOUCHER TITLE
@@ -146,26 +123,21 @@ $teal-line: 2px;
 
 .voucher-title {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   min-height: 8mm;
-
   padding: 0.7mm;
 
   color: $teal;
-
   font-size: 13pt;
   font-weight: 700;
   line-height: 1;
-
   text-align: center;
 
   border: 0;
   border-bottom: $teal-line solid $teal;
 }
-
 
 /* =========================================================
    BOOKING DETAILS
@@ -177,43 +149,33 @@ $teal-line: 2px;
 
 .detail-row {
   display: grid;
-
   grid-template-columns: 1fr;
-
   align-items: center;
 
   min-height: 9mm;
-
   margin: 0;
 }
 
 .detail-two-column {
   grid-template-columns: 1fr 1fr;
-
   column-gap: 12mm;
 }
 
 .pax-row {
   grid-template-columns: 1.15fr 0.9fr 1fr;
-
   column-gap: 3mm;
-
   min-height: 11mm;
 }
 
 .detail-field {
   display: grid;
-
   grid-template-columns: 33mm minmax(0, 1fr);
-
   align-items: center;
-
   padding: 0;
 }
 
 .pax-row .detail-field {
   grid-template-columns: auto 1fr;
-
   column-gap: 4mm;
 }
 
@@ -226,33 +188,26 @@ $teal-line: 2px;
 .children-details span,
 .children-details strong {
   font-size: 8.5pt;
-
   line-height: 1.05;
 }
 
 .detail-field span,
 .children-details span {
   color: $black;
-
   font-weight: 700;
-
   white-space: nowrap;
 }
 
 .detail-field strong,
 .children-details strong {
   color: $black;
-
   font-weight: 500;
-
   word-break: break-word;
 }
 
-/* HOTEL NAME */
 .voucher-details .detail-row:nth-child(4) strong {
   font-weight: 700;
 }
-
 
 /* =========================================================
    CHILDREN / AGE
@@ -260,21 +215,16 @@ $teal-line: 2px;
 
 .children-details {
   display: flex;
-
   flex-direction: column;
   justify-content: center;
-
   gap: 1.2mm;
 }
 
 .children-details > div {
   display: grid;
-
   grid-template-columns: 22mm 1fr;
-
   align-items: center;
 }
-
 
 /* =========================================================
    SECTION RESET
@@ -283,15 +233,13 @@ $teal-line: 2px;
 .voucher-section,
 .room-section,
 .billing-section,
+.amendment-section,
 .remarks-section {
   width: 100%;
-
   margin: 0;
   padding: 0;
-
   border: 0;
 }
-
 
 /* =========================================================
    ROOM DETAILS TITLE
@@ -299,12 +247,10 @@ $teal-line: 2px;
 
 .room-section .voucher-section-title {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   min-height: 5mm;
-
   padding: 0.4mm 1mm;
 
   color: $teal;
@@ -313,15 +259,12 @@ $teal-line: 2px;
   font-size: 8.5pt;
   font-weight: 700;
   line-height: 1;
-
   text-align: center;
 
   border: 0;
-
   border-top: $line solid $black;
   border-bottom: $line solid $black;
 }
-
 
 /* =========================================================
    BLANK ROW ABOVE TABLE
@@ -329,7 +272,6 @@ $teal-line: 2px;
 
 .room-section > .voucher-blank-row:first-of-type {
   display: block;
-
   width: 100%;
   height: 5mm;
 
@@ -337,11 +279,9 @@ $teal-line: 2px;
   padding: 0;
 
   background: #ffffff;
-
   border: 0;
   border-bottom: $line solid $black;
 }
-
 
 /* =========================================================
    ROOM TABLE
@@ -349,15 +289,12 @@ $teal-line: 2px;
 
 .room-table {
   width: 100%;
-
   margin: 0;
   padding: 0;
 
   table-layout: fixed;
-
   border-collapse: separate;
   border-spacing: 0;
-
   border: 0;
 }
 
@@ -366,10 +303,8 @@ $teal-line: 2px;
 .room-table tr {
   margin: 0;
   padding: 0;
-
   border: 0;
 }
-
 
 /* =========================================================
    TABLE HEADER
@@ -377,7 +312,6 @@ $teal-line: 2px;
 
 .room-table th {
   height: 5mm;
-
   padding: 0.3mm 1mm;
 
   color: $black;
@@ -386,12 +320,10 @@ $teal-line: 2px;
   font-size: 8pt;
   font-weight: 700;
   line-height: 1;
-
   text-align: center;
   vertical-align: middle;
 
   border: 0;
-
   border-right: $line solid $black;
   border-bottom: $line solid $black;
 }
@@ -400,14 +332,12 @@ $teal-line: 2px;
   border-right: 0;
 }
 
-
 /* =========================================================
    TABLE VALUES
    ========================================================= */
 
 .room-table td {
   height: 5mm;
-
   padding: 0.3mm 1mm;
 
   color: $black;
@@ -416,12 +346,10 @@ $teal-line: 2px;
   font-size: 8pt;
   font-weight: 400;
   line-height: 1;
-
   text-align: center;
   vertical-align: middle;
 
   border: 0;
-
   border-right: $line solid $black;
   border-bottom: $line solid $black;
 }
@@ -430,14 +358,12 @@ $teal-line: 2px;
   border-right: 0;
 }
 
-
 /* =========================================================
    BLANK ROW BELOW TABLE
    ========================================================= */
 
 .room-section > .voucher-blank-row:last-child {
   display: block;
-
   width: 100%;
   height: 5mm;
 
@@ -445,24 +371,20 @@ $teal-line: 2px;
   padding: 0;
 
   background: #ffffff;
-
   border: 0;
   border-bottom: $line solid $black;
 }
 
-
 /* =========================================================
-   BILLING TITLE
+   AMENDMENT TITLE
    ========================================================= */
 
-.billing-section .voucher-section-title {
+.amendment-section .voucher-section-title {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   min-height: 5mm;
-
   padding: 0.4mm 1mm;
 
   color: $teal;
@@ -471,13 +393,35 @@ $teal-line: 2px;
   font-size: 8.5pt;
   font-weight: 700;
   line-height: 1;
-
   text-align: center;
 
   border: 0;
   border-bottom: $line solid $black;
 }
 
+/* =========================================================
+   BILLING TITLE
+   ========================================================= */
+
+.billing-section .voucher-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 5mm;
+  padding: 0.4mm 1mm;
+
+  color: $teal;
+  background: #ffffff;
+
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+
+  border: 0;
+  border-bottom: $line solid $black;
+}
 
 /* =========================================================
    BILLING CONTENT
@@ -485,7 +429,6 @@ $teal-line: 2px;
 
 .billing-content {
   min-height: 18mm;
-
   padding: 1mm 0.7mm;
 
   color: $black;
@@ -498,6 +441,23 @@ $teal-line: 2px;
   border-bottom: $line solid $black;
 }
 
+/* =========================================================
+   AMENDMENT CONTENT
+   ========================================================= */
+
+.amendment-content {
+  min-height: 10mm;
+  padding: 1mm 0.7mm;
+
+  color: $black;
+  background: #ffffff;
+
+  font-size: 8pt;
+  line-height: 1.5;
+
+  border: 0;
+  border-bottom: $line solid $black;
+}
 
 /* =========================================================
    SPECIAL REMARKS TITLE
@@ -505,12 +465,10 @@ $teal-line: 2px;
 
 .remarks-section .voucher-section-title {
   display: flex;
-
   align-items: center;
   justify-content: center;
 
   min-height: 5mm;
-
   padding: 0.4mm 1mm;
 
   color: $teal;
@@ -519,13 +477,11 @@ $teal-line: 2px;
   font-size: 8.5pt;
   font-weight: 700;
   line-height: 1;
-
   text-align: center;
 
   border: 0;
   border-bottom: $line solid $black;
 }
-
 
 /* =========================================================
    SPECIAL REMARKS BODY
@@ -533,7 +489,6 @@ $teal-line: 2px;
 
 .remarks-content {
   min-height: 10mm;
-
   padding: 1mm 0.7mm;
 
   color: $black;
@@ -541,7 +496,6 @@ $teal-line: 2px;
 
   font-size: 8pt;
   line-height: 1.4;
-
   white-space: pre-wrap;
 
   border: 0;
@@ -551,21 +505,57 @@ $teal-line: 2px;
   print-color-adjust: exact;
 }
 
+/* =========================================================
+   CONFIRMATION + SCENIC IMAGE
+   ========================================================= */
+
+.voucher-confirmation-background {
+  position: relative;
+
+  width: 100%;
+  height: 62mm;
+
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.voucher-confirmation-bg-image {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: block;
+  width: 100%;
+  height: 62mm;
+
+  object-fit: cover;
+  object-position: center bottom;
+
+  z-index: 0;
+  pointer-events: none;
+}
 
 /* =========================================================
-   CONFIRMATION
+   CONFIRMATION TEXT
    ========================================================= */
 
 .voucher-confirmation {
-  min-height: 22mm;
+  position: relative;
+  z-index: 1;
 
+  width: 100%;
+  min-height: 22mm;
   padding: 1.5mm 0.7mm 1mm;
 
   color: $black;
-
   font-size: 8pt;
   line-height: 1.4;
 
+  background: transparent;
   border: 0;
 }
 
@@ -581,43 +571,11 @@ $teal-line: 2px;
   font-weight: 700;
 }
 
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.voucher-footer {
-  width: 100%;
-
-  margin: 0;
-  padding: 0;
-
-  overflow: hidden;
-
-  border: 0;
-  border-top: $teal-line solid $teal;
-}
-
-.voucher-footer img {
-  display: block;
-
-  width: 100%;
-  height: 20mm;
-
-  margin: 0;
-
-  object-fit: cover;
-  object-position: center;
-}
-
-
 /* =========================================================
    SCREEN / NORMAL WEBPAGE ONLY
-   THIS DOES NOT AFFECT CHROME PRINT PREVIEW OR PRINTING
    ========================================================= */
 
 @media screen {
-
   $screen-line: 4px;
 
   .room-section .voucher-section-title {
@@ -672,6 +630,16 @@ $teal-line: 2px;
     border-bottom: $screen-line solid $black !important;
   }
 
+  .amendment-section .voucher-section-title {
+    border: 0 !important;
+    border-bottom: $screen-line solid $black !important;
+  }
+
+  .amendment-content {
+    border: 0 !important;
+    border-bottom: $screen-line solid $black !important;
+  }
+
   .remarks-section .voucher-section-title {
     border: 0 !important;
     border-bottom: $screen-line solid $black !important;
@@ -683,14 +651,19 @@ $teal-line: 2px;
   }
 }
 
-
 /* =========================================================
    PRINT
-   DO NOT CHANGE PRINTED VERSION
+   Print only the portal-mounted voucher.
+
+   HotelVoucherEditor mounts .print-only directly under body
+   using createPortal(). The main React application is under
+   #root and must be hidden during browser printing.
+
+   The dedicated VoucherPrint route remains supported: when
+   there is no .print-only portal, #root stays visible.
    ========================================================= */
 
 @media print {
-
   @page {
     size: Letter portrait;
     margin: 0;
@@ -698,30 +671,80 @@ $teal-line: 2px;
 
   html,
   body {
-    width: 100% !important;
-    height: auto !important;
-
     margin: 0 !important;
     padding: 0 !important;
-
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
     background: #ffffff !important;
 
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
-  #root {
+  /*
+   * Browser printing from HotelVoucherEditor:
+   * hide the application root so the sidebar, form,
+   * preview card and other pages cannot print.
+   */
+  body:has(> .print-only) > #root {
     display: none !important;
+    visibility: hidden !important;
   }
 
-  .print-only {
-    display: block !important;
+  body:has(> .print-only) > *:not(.print-only) {
+    display: none !important;
+    visibility: hidden !important;
+  }
 
+  /*
+   * Show the portal containing PrintableVoucher.
+   */
+  body > .print-only {
+    display: block !important;
     position: static !important;
 
     width: 100% !important;
+    min-height: 0 !important;
     height: auto !important;
 
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    background: #ffffff !important;
+  }
+
+  body > .print-only,
+  body > .print-only * {
+    visibility: visible !important;
+  }
+
+  /*
+   * Dedicated VoucherPrint route:
+   * retain the standalone renderer when the portal is absent.
+   */
+  body:not(:has(> .print-only)) #root {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:not(:has(> .print-only)) .voucher-print-page {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
 
@@ -730,6 +753,8 @@ $teal-line: 2px;
 
   .print-voucher {
     display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
 
     width: 153mm !important;
     max-width: 153mm !important;
@@ -737,11 +762,14 @@ $teal-line: 2px;
     margin: 14mm auto 0 !important;
 
     background: #ffffff !important;
-
+    color: $black !important;
     box-shadow: none !important;
 
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .remarks-content {
@@ -751,8 +779,79 @@ $teal-line: 2px;
     print-color-adjust: exact !important;
   }
 
-  .voucher-footer {
+  .voucher-confirmation-background {
+    position: relative !important;
+
+    display: block !important;
+    visibility: visible !important;
+
+    width: 100% !important;
+    height: 62mm !important;
+    min-height: 62mm !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    background: #ffffff !important;
+
     page-break-inside: avoid !important;
     break-inside: avoid !important;
+  }
+
+  .voucher-confirmation-bg-image {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    width: 100% !important;
+    height: 62mm !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center bottom !important;
+
+    z-index: 0 !important;
+
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .voucher-confirmation {
+    position: relative !important;
+    z-index: 1 !important;
+
+    display: block !important;
+    visibility: visible !important;
+
+    width: 100% !important;
+    min-height: 22mm !important;
+    padding: 1.5mm 0.7mm 1mm !important;
+
+    color: $black !important;
+    font-size: 8pt !important;
+    line-height: 1.4 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  .voucher-confirmation p {
+    margin: 1.5mm 0 3mm !important;
+  }
+
+  .voucher-confirmation p:last-child {
+    margin-bottom: 1mm !important;
+  }
+
+  .voucher-confirmation strong {
+    font-weight: 700 !important;
   }
 }

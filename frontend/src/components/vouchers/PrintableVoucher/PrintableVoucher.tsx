@@ -2,7 +2,7 @@ import type { Booking } from "../../../types/Booking";
 
 import voucherLogo from "../../../assets/images/voucher-logo.png";
 import voucherWordmark from "../../../assets/images/voucher-wordmark.png";
-import voucherFooterStrip from "../../../assets/images/voucher-footer-strip.png";
+import receiptBg from "../../../assets/images/receipt-bg.png";
 
 import { getNationalityName } from "../../../data/nationalities";
 
@@ -11,9 +11,16 @@ import "./PrintableVoucher.scss";
 interface Props {
   booking: Booking;
   hotelBookingReference?: string;
+  amendmentReference?: string;
+  amendmentReason?: string;
 }
 
-export default function PrintableVoucher({ booking }: Props) {
+export default function PrintableVoucher({
+  booking,
+  amendmentReference,
+  amendmentReason,
+}: Props) {
+
   const formatDate = (date: string) => {
     if (!date) return "-";
 
@@ -26,6 +33,32 @@ export default function PrintableVoucher({ booking }: Props) {
       .toUpperCase();
   };
 
+
+  /* =========================================================
+     VOUCHER TITLE
+     ========================================================= */
+
+  const getVoucherTitle = () => {
+    switch (booking.serviceType) {
+
+      case "national-park-safaris":
+        return "SAFARI VOUCHER";
+
+      case "boat-rides":
+        return "BOAT RIDES VOUCHER";
+
+      case "whale-watching":
+        return "WHALE WATCHING VOUCHER";
+
+      case "water-sports":
+        return "WATER SPORTS VOUCHER";
+
+      default:
+        return "RESERVATION VOUCHER";
+    }
+  };
+
+
   return (
     <div className="print-voucher">
 
@@ -36,6 +69,7 @@ export default function PrintableVoucher({ booking }: Props) {
       <header className="voucher-header">
 
         <div className="voucher-brand-row">
+
           <img
             src={voucherLogo}
             alt="Tropical Ceylon Voyages"
@@ -47,10 +81,15 @@ export default function PrintableVoucher({ booking }: Props) {
             alt="Tropical Ceylon Voyages"
             className="voucher-wordmark"
           />
+
         </div>
 
+
         <div className="voucher-company-info">
-          <p>No.154/22, Poorwarama Road, Kirulapone, Colombo 05</p>
+
+          <p>
+            No.154/22, Poorwarama Road, Kirulapone, Colombo 05
+          </p>
 
           <p>
             ops@tropicalceylonvoyages.com
@@ -61,7 +100,9 @@ export default function PrintableVoucher({ booking }: Props) {
           <p className="voucher-website">
             www.tropicalceylonvoyages.com
           </p>
+
         </div>
+
 
         <div className="voucher-registration">
           Reg: PV00344668
@@ -75,7 +116,7 @@ export default function PrintableVoucher({ booking }: Props) {
       ===================================================== */}
 
       <div className="voucher-title">
-        RESERVATION VOUCHER
+        {getVoucherTitle()}
       </div>
 
 
@@ -89,15 +130,21 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <div className="detail-field">
             <span>TOUR ID:</span>
-            <strong>{booking.bookingReference || "-"}</strong>
+
+            <strong>
+              {amendmentReference || booking.bookingReference || "-"}
+            </strong>
           </div>
+
 
           <div className="detail-field">
             <span>NATIONALITY:</span>
 
             <strong>
               {booking.nationality
-                ? getNationalityName(booking.nationality).toUpperCase()
+                ? getNationalityName(
+                    booking.nationality
+                  ).toUpperCase()
                 : "-"}
             </strong>
           </div>
@@ -109,7 +156,10 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <div className="detail-field detail-full">
             <span>BOOKING NAME:</span>
-            <strong>{booking.guestName || "-"}</strong>
+
+            <strong>
+              {booking.guestName || "-"}
+            </strong>
           </div>
 
         </div>
@@ -119,19 +169,30 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <div className="detail-field">
             <span>NO.OF PAX:</span>
-            <strong>{booking.pax || 0} PAX</strong>
+
+            <strong>
+              {booking.pax || 0} PAX
+            </strong>
           </div>
+
 
           <div className="detail-field">
             <span>ADULTS:</span>
-            <strong>{booking.adults || 0}</strong>
+
+            <strong>
+              {booking.adults || 0}
+            </strong>
           </div>
+
 
           <div className="children-details">
 
             <div>
               <span>CHILDREN:</span>
-              <strong>{booking.children || 0}</strong>
+
+              <strong>
+                {booking.children || 0}
+              </strong>
             </div>
 
             <div>
@@ -151,6 +212,7 @@ export default function PrintableVoucher({ booking }: Props) {
 
             <strong>
               {booking.hotelName || "-"}
+
               {booking.hotelBranch
                 ? ` - ${booking.hotelBranch}`
                 : ""}
@@ -164,14 +226,20 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <div className="detail-field">
             <span>CHECK IN DATE:</span>
-            <strong>{formatDate(booking.checkIn)}</strong>
+
+            <strong>
+              {formatDate(booking.checkIn)}
+            </strong>
           </div>
+
 
           <div className="detail-field">
             <span>NO OF NIGHTS:</span>
 
             <strong>
-              {String(booking.noOfNights || 0).padStart(2, "0")}
+              {String(
+                booking.noOfNights || 0
+              ).padStart(2, "0")}
             </strong>
           </div>
 
@@ -182,7 +250,10 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <div className="detail-field detail-full">
             <span>CHECKOUT DATE:</span>
-            <strong>{formatDate(booking.checkOut)}</strong>
+
+            <strong>
+              {formatDate(booking.checkOut)}
+            </strong>
           </div>
 
         </div>
@@ -202,6 +273,7 @@ export default function PrintableVoucher({ booking }: Props) {
 
         <div className="voucher-blank-row" />
 
+
         <table className="room-table">
 
           <thead>
@@ -215,14 +287,28 @@ export default function PrintableVoucher({ booking }: Props) {
 
           <tbody>
             <tr>
-              <td>{booking.roomType || "-"}</td>
-              <td>{booking.mealPlan || "-"}</td>
-              <td>{booking.roomType || "-"}</td>
-              <td>{booking.noOfRooms || 0}</td>
+
+              <td>
+                {booking.roomType || "-"}
+              </td>
+
+              <td>
+                {booking.mealPlan || "-"}
+              </td>
+
+              <td>
+                {booking.roomType || "-"}
+              </td>
+
+              <td>
+                {booking.noOfRooms || 0}
+              </td>
+
             </tr>
           </tbody>
 
         </table>
+
 
         <div className="voucher-blank-row" />
 
@@ -239,11 +325,30 @@ export default function PrintableVoucher({ booking }: Props) {
           BILLING INSTRUCTIONS
         </div>
 
-        <div className="billing-content">
-          -
+        <div
+          className="billing-content"
+          style={{ whiteSpace: "pre-wrap" }}
+        >
+          {booking.billingInstructions?.trim() || "-"}
         </div>
 
       </section>
+
+
+      {amendmentReason?.trim() && (
+        <section className="voucher-section amendment-section">
+          <div className="voucher-section-title">
+            REASON FOR AMENDMENT
+          </div>
+
+          <div
+            className="amendment-content"
+            style={{ whiteSpace: "pre-wrap" }}
+          >
+            {amendmentReason.trim()}
+          </div>
+        </section>
+      )}
 
 
       {/* =====================================================
@@ -256,45 +361,45 @@ export default function PrintableVoucher({ booking }: Props) {
           SPECIAL REMARKS
         </div>
 
-        <div className="remarks-content">
-          {booking.remarks || ""}
+        <div
+          className="remarks-content"
+          style={{ whiteSpace: "pre-wrap" }}
+        >
+          {booking.hotelSpecialRequests?.trim() || ""}
         </div>
 
       </section>
 
 
       {/* =====================================================
-          CONFIRMATION
+          CONFIRMATION + SCENIC BACKGROUND
       ===================================================== */}
 
-      <section className="voucher-confirmation">
-
-        <p>
-          Above arrangement is confirmed on the telephone by Ajav to Shaminthe
-        </p>
-
-        <p>
-          Please copy the Performa Invoice to{" "}
-          <strong>
-            accounts@tropicalceylonvoyages.com
-          </strong>
-        </p>
-
-      </section>
-
-
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="voucher-footer">
+      <section className="voucher-confirmation-background">
 
         <img
-          src={voucherFooterStrip}
+          src={receiptBg}
           alt=""
+          className="voucher-confirmation-bg-image"
         />
 
-      </footer>
+        <div className="voucher-confirmation">
+
+          <p>
+            Above arrangement is confirmed on the telephone
+            by Ajav to Shaminthe
+          </p>
+
+          <p>
+            Please copy the Performa Invoice to{" "}
+            <strong>
+              accounts@tropicalceylonvoyages.com
+            </strong>
+          </p>
+
+        </div>
+
+      </section>
 
     </div>
   );

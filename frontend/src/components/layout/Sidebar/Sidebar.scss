@@ -1,272 +1,607 @@
-.sidebar{
-    position:relative;
+.sidebar {
+  position: relative;
 
-    width:270px;
-    min-width:270px;
-    min-height:100vh;
+  width: 270px;
+  min-width: 270px;
+  min-height: 100vh;
 
-    overflow:hidden;
+  overflow: hidden;
 
-
-    background-size: contain;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-
-    
-
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* Bottom branding artwork */
 
-.sidebar-bg{
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
 
-    position:absolute;
+.sidebar-bg {
+  position: absolute;
 
-    inset:0;
+  inset: 0;
 
-    width:100%;
-    height:100%;
+  width: 100%;
+  height: 100%;
 
-    object-fit:cover;
+  object-fit: cover;
+  object-position: center bottom;
 
-    object-position:center-bottom;
+  opacity: 0.95;
 
-    opacity:.95;
-
-    z-index:0;
-
+  z-index: 0;
 }
 
-.sidebar > div{
-    position:relative;
-    z-index:2;
+
+.sidebar > div {
+  position: relative;
+  z-index: 2;
 }
 
-.sidebar-content{
-    position:relative;
-    z-index:2;
 
-    flex:1;
+.sidebar-content {
+  position: relative;
+  z-index: 2;
 
-    display:flex;
-    flex-direction:column;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  min-height: 0;
 }
-/* ============================ */
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
 
 .logo {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 0 20px; // More space at the top
-    margin-bottom: 34px;
-    position: relative;
-    z-index: 2;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 0 20px;
+
+  margin-bottom: 24px;
+
+  position: relative;
+  z-index: 2;
 }
+
 
 .logo img {
-    width: 145px;
-    max-width: 100%;
-    height: auto;
-    display: block;
+  width: 145px;
+  max-width: 100%;
+  height: auto;
+
+  display: block;
 }
 
-/* ============================ */
 
-nav{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    padding:0 18px;
-    flex:1;
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  padding: 0 18px;
+
+  flex: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
 }
 
-nav a{
 
-    display:flex;
-    align-items:center;
-    gap:14px;
+/* =========================================================
+   NORMAL NAVIGATION LINKS
+   ========================================================= */
 
-    padding:15px 18px;
+nav > a {
+  position: relative;
 
-    border-radius:14px;
+  display: flex;
+  align-items: center;
 
-    color:rgba(255,255,255,.92);
+  gap: 14px;
 
-    text-decoration:none;
+  padding: 15px 18px;
 
-    font-size:15px;
-    font-weight:500;
+  border-radius: 14px;
 
-    transition:.25s;
+  color: rgba(255, 255, 255, 0.92);
 
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-nav a svg{
 
-    width:20px;
-    height:20px;
+nav > a svg {
+  width: 20px;
+  height: 20px;
 
-    flex-shrink:0;
-
+  flex-shrink: 0;
 }
 
-nav a:hover{
 
-    background:rgba(255,255,255,.08);
-
+nav > a:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
-/* Active */
 
-nav a.active{
+nav > a.active {
+  background: linear-gradient(
+    90deg,
+    #1da8b4,
+    #114a73
+  );
 
-    background:linear-gradient(
-        90deg,
-        #1DA8B4,
-        #114A73
-    );
+  color: white;
 
-    color:white;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.22);
-
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.22);
 }
 
-nav a.active svg{
 
-    color:#118A8A;
-
+nav > a.active svg {
+  color: #ffffff;
 }
 
-nav a.active::before{
 
-    content:"";
+nav > a.active::before {
+  content: "";
 
-    position:absolute;
+  position: absolute;
 
-    left:-12px;
+  left: -12px;
 
-    width:4px;
+  width: 4px;
+  height: 32px;
 
-    height:32px;
+  border-radius: 20px;
 
-    border-radius:20px;
-
-    background:#F6A223;
-
+  background: #f6a223;
 }
 
-/* ============================ */
 
-.support{
+/* =========================================================
+   TOURS MENU GROUP
+   ========================================================= */
 
-    margin:24px;
+.sidebar-menu-group {
+  width: 100%;
 
-    margin-top:auto;
+  display: flex;
+  flex-direction: column;
 
-    padding:20px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,.08);
-
-    border:1px solid rgba(255,255,255,.12);
-
-    backdrop-filter:blur(8px);
-
+  gap: 5px;
 }
 
-.support-header{
 
-    display:flex;
+/* =========================================================
+   TOURS PARENT BUTTON
+   ========================================================= */
 
-    gap:14px;
+.sidebar-parent-btn {
+  position: relative;
 
-    align-items:flex-start;
+  width: 100%;
 
-    margin-bottom:16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
+  padding: 15px 18px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.92);
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
-.support-header svg{
 
-    color:#14A3A5;
-
+.sidebar-parent-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.support-header h4{
 
-    margin:0;
+.sidebar-parent-btn.active-parent {
+  background: rgba(255, 255, 255, 0.1);
 
-    color:#154A73;
-
-    font-size:16px;
-
-    font-weight:700;
-
+  color: #ffffff;
 }
 
-.support-header p{
 
-    margin-top:4px;
+.sidebar-parent-left {
+  display: flex;
+  align-items: center;
 
-    color:#6E8898;
+  gap: 14px;
 
-    font-size:13px;
-
-    line-height:1.4;
-
+  min-width: 0;
 }
 
-.support button{
 
-    width:100%;
-
-    margin-top:16px;
-
-    border:none;
-
-    border-radius:12px;
-
-    height:44px;
-
-    background:white;
-
-    color:#114A73;
-
-    font-weight:600;
-
-    cursor:pointer;
-
+.sidebar-parent-left svg {
+  flex-shrink: 0;
 }
 
-.support button:hover{
 
-    background:#18AEB2;
+.menu-chevron {
+  flex-shrink: 0;
 
-    color:white;
-
+  opacity: 0.8;
 }
 
-/* ============================ */
 
-@media(max-width:1200px){
+/* =========================================================
+   FIRST LEVEL SUBMENU
+   ========================================================= */
 
-    .sidebar{
+.sidebar-submenu {
+  position: relative;
 
-        width:220px;
-        min-width:220px;
+  display: flex;
+  flex-direction: column;
 
-    }
+  gap: 4px;
 
-    .logo img{
+  padding-left: 18px;
+  margin-left: 22px;
 
-        width:120px;
+  border-left: 1px solid
+    rgba(255, 255, 255, 0.18);
+}
 
-    }
 
+/* =========================================================
+   BOOKINGS SUBMENU LINK
+   ========================================================= */
+
+.sidebar-submenu-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  border-radius: 10px;
+
+  color: rgba(255, 255, 255, 0.84);
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.sidebar-submenu-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #ffffff;
+}
+
+
+.sidebar-submenu-link.active {
+  background: rgba(29, 168, 180, 0.28);
+
+  color: #ffffff;
+
+  font-weight: 600;
+}
+
+
+.sidebar-submenu-link.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: -19px;
+
+  width: 3px;
+  height: 24px;
+
+  border-radius: 10px;
+
+  background: #f6a223;
+}
+
+
+/* =========================================================
+   SERVICES PARENT
+   ========================================================= */
+
+.sidebar-submenu-parent {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 42px;
+
+  padding: 10px 12px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: rgba(255, 255, 255, 0.84);
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.sidebar-submenu-parent:hover {
+  background: rgba(255, 255, 255, 0.08);
+
+  color: #ffffff;
+}
+
+
+.sidebar-submenu-parent.active-submenu-parent {
+  color: #ffffff;
+
+  background: rgba(29, 168, 180, 0.16);
+}
+
+
+/* =========================================================
+   SERVICES SECOND LEVEL
+   ========================================================= */
+
+.sidebar-service-submenu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin-left: 15px;
+
+  padding-left: 13px;
+
+  border-left: 1px dashed
+    rgba(255, 255, 255, 0.18);
+}
+
+
+.sidebar-service-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 9px 10px;
+
+  border-radius: 9px;
+
+  color: rgba(255, 255, 255, 0.72);
+
+  text-decoration: none;
+
+  font-size: 12.5px;
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.sidebar-service-link svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+
+.sidebar-service-link span {
+  min-width: 0;
+}
+
+
+.sidebar-service-link:hover {
+  color: #ffffff;
+
+  background:
+    rgba(255, 255, 255, 0.07);
+}
+
+
+.sidebar-service-link.active {
+  color: #ffffff;
+
+  background:
+    rgba(246, 162, 35, 0.15);
+
+  font-weight: 600;
+}
+
+
+.sidebar-service-link.active::before {
+  content: "";
+
+  position: absolute;
+
+  left: -14px;
+
+  width: 3px;
+  height: 20px;
+
+  border-radius: 10px;
+
+  background: #f6a223;
+}
+
+
+/* =========================================================
+   SUPPORT
+   ========================================================= */
+
+.support {
+  margin: 24px;
+
+  margin-top: auto;
+
+  padding: 20px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(8px);
+}
+
+
+.support-header {
+  display: flex;
+
+  gap: 14px;
+
+  align-items: flex-start;
+
+  margin-bottom: 16px;
+}
+
+
+.support-header svg {
+  color: #14a3a5;
+}
+
+
+.support-header h4 {
+  margin: 0;
+
+  color: #154a73;
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+.support-header p {
+  margin-top: 4px;
+
+  color: #6e8898;
+
+  font-size: 13px;
+
+  line-height: 1.4;
+}
+
+
+.support button {
+  width: 100%;
+  height: 44px;
+
+  margin-top: 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: white;
+
+  color: #114a73;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.support button:hover {
+  background: #18aeb2;
+
+  color: white;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .logo img {
+    width: 120px;
+  }
+
+  nav {
+    padding: 0 12px;
+  }
+
+  nav > a,
+  .sidebar-parent-btn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .sidebar-submenu {
+    margin-left: 18px;
+    padding-left: 12px;
+  }
+
+  .sidebar-service-link {
+    font-size: 12px;
+  }
 }
