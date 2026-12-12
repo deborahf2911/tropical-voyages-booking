@@ -85,7 +85,9 @@ export default function Vouchers() {
   const [
     pageMode,
     setPageMode,
-  ] = useState<PageMode>("create");
+  ] = useState<PageMode>(
+    amendReservationId ? "amend" : "create"
+  );
 
   const [amendmentDetails, setAmendmentDetails] = useState<{
     amendmentCount: number;
@@ -253,9 +255,6 @@ export default function Vouchers() {
           departureDate:
             data.departure_date || "",
 
-          flightDetails:
-            data.flight_details || "",
-
           remarks:
             data.remarks || "",
 
@@ -344,8 +343,10 @@ export default function Vouchers() {
 
           if (cancelled) return;
 
-          setSelectedReservation(null);
-          setPageMode("create");
+          if (!amendReservationId) {
+            setSelectedReservation(null);
+            setPageMode("create");
+          }
         } catch (error) {
           console.error(
             "Failed to initialise booking voucher page:",
@@ -901,6 +902,14 @@ export default function Vouchers() {
   if (
     pageMode === "amend"
   ) {
+
+    if (!selectedReservation) {
+      return (
+        <div className="voucher-management-page">
+          <p>Loading amendment details...</p>
+        </div>
+      );
+    }
 
     return (
       <div className="voucher-management-page">

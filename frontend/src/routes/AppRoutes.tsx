@@ -46,6 +46,12 @@ export default function AppRoutes() {
       />
 
 
+      <Route
+        path="/voucher-preview"
+        element={<VoucherPrint />}
+      />
+
+
       {/* =====================================================
           PROTECTED
       ===================================================== */}

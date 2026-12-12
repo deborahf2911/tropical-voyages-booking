@@ -10,7 +10,6 @@ export interface CreateBookingPayload {
   children: number;
   arrival_date: string | null;
   departure_date: string | null;
-  flight_details: string | null;
   remarks: string | null;
 }
 

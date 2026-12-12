@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { createPortal } from "react-dom";
 
 import { useBooking } from "../../../context/BookingContext";
@@ -32,7 +33,6 @@ import {
   MoonStar,
   MapPinned,
   MessageSquareText,
-  Printer,
 } from "lucide-react";
 
 import "../../../pages/Vouchers/Vouchers.scss";
@@ -73,14 +73,21 @@ export default function HotelVoucherEditor({
     setBooking,
   } = useBooking();
 
+  const navigate = useNavigate();
+  const location = useLocation();
+
   const [successMessage, setSuccessMessage] = useState("");
-  
+
   const [amendmentReason, setAmendmentReason] = useState("");
 
   const [
     hotelOptions,
     setHotelOptions,
   ] = useState<HotelOption[]>([]);
+
+
+  const [hotelSearch, setHotelSearch] = useState("");
+  const [showHotelOptions, setShowHotelOptions] = useState(false);
 
 
   const [
@@ -130,6 +137,33 @@ export default function HotelVoucherEditor({
 
   const isVoucherReady =
     !!booking.hotelName;
+
+    /* =========================================================
+     OPEN FULL PRINTABLE PREVIEW
+     ========================================================= */
+
+  const handleViewPrintableVoucher = () => {
+    navigate("/voucher-preview", {
+      state: {
+        booking: {
+          ...booking,
+          pax:
+            Number(booking.adults || 0) +
+            Number(booking.children || 0),
+        },
+        voucherDetails: {
+          hotelBookingReference,
+          amendmentReference:
+            amendmentDetails?.amendmentReference || "",
+          amendmentReason,
+        },
+        returnTo: location.pathname,
+        returnState: reservation_id
+          ? { amendReservationId: reservation_id }
+          : null,
+      },
+    });
+  };
 
 
   /* =========================================================
@@ -203,6 +237,17 @@ export default function HotelVoucherEditor({
     loadHotelOptions();
 
   }, []);
+
+
+  useEffect(() => {
+    const selectedHotel = hotelOptions.find(
+      (option) =>
+        option.hotelId === booking.hotelId &&
+        option.branchId === booking.hotelBranchId
+    );
+
+    setHotelSearch(selectedHotel?.displayName ?? "");
+  }, [hotelOptions, booking.hotelId, booking.hotelBranchId]);
 
 
   /* =========================================================
@@ -490,113 +535,98 @@ export default function HotelVoucherEditor({
                 HOTEL
             =============================================== */}
 
-            <div className="form-group full-width">
 
+            <div className="form-group full-width">
               <label>
                 Select Hotel
-                <span className="required">
-                  *
-                </span>
+                <span className="required">*</span>
               </label>
 
+              <div className="searchable-select">
+                <input
+                  type="text"
+                  value={hotelSearch}
+                  onFocus={() => setShowHotelOptions(true)}
+                  onChange={(e) => {
+                    const value = e.target.value;
 
-              <select
-                required
+                    setHotelSearch(value);
+                    setShowHotelOptions(true);
 
-                value={
-                  booking.hotelId
-                    ? `${booking.hotelId}:${booking.hotelBranchId ?? ""}`
-                    : ""
-                }
+                    setBooking((prev) => ({
+                      ...prev,
+                      hotelId: null,
+                      hotelName: "",
+                      hotelBranchId: null,
+                      hotelBranch: "",
+                      hotelAddress: "",
+                    }));
+                  }}
+                  onBlur={() => {
+                    setTimeout(() => {
+                      setShowHotelOptions(false);
+                    }, 150);
+                  }}
+                  placeholder="Search or select a hotel..."
+                  required
+                />
 
-                onChange={(e) => {
-                  const value =
-                    e.target.value;
-
-
-                  if (!value) {
-                    setBooking({
-                      ...booking,
-
-                      hotelId:
-                        null,
-
-                      hotelName:
-                        "",
-
-                      hotelBranchId:
-                        null,
-
-                      hotelBranch:
-                        "",
-
-                      hotelAddress:
-                        "",
-                    });
-
-                    return;
+                <button
+                  type="button"
+                  className="searchable-select-toggle"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() =>
+                    setShowHotelOptions((prev) => !prev)
                   }
+                >
+                  ▾
+                </button>
 
+                {showHotelOptions && (
+                  <div className="searchable-select-options">
+                    {hotelOptions
+                      .filter((option) =>
+                        option.displayName
+                          .toLowerCase()
+                          .includes(hotelSearch.toLowerCase())
+                      )
+                      .map((option) => (
+                        <button
+                          type="button"
+                          key={`${option.hotelId}-${option.branchId}`}
+                          className="searchable-select-option"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setHotelSearch(option.displayName);
 
-                  const selectedOption =
-                    hotelOptions.find(
-                      (option) =>
-                        `${option.hotelId}:${option.branchId}` ===
-                        value
-                    );
+                            setBooking((prev) => ({
+                              ...prev,
+                              hotelId: option.hotelId,
+                              hotelName: option.hotelName,
+                              hotelBranchId: option.branchId,
+                              hotelBranch: option.branchName,
+                              hotelAddress: option.hotelAddress,
+                            }));
 
+                            setShowHotelOptions(false);
+                          }}
+                        >
+                          {option.displayName}
+                        </button>
+                      ))}
 
-                  if (!selectedOption) {
-                    return;
-                  }
-
-
-                  setBooking({
-                    ...booking,
-
-                    hotelId:
-                      selectedOption.hotelId,
-
-                    hotelName:
-                      selectedOption.hotelName,
-
-                    hotelBranchId:
-                      selectedOption.branchId,
-
-                    hotelBranch:
-                      selectedOption.branchName,
-
-                    hotelAddress:
-                      selectedOption.hotelAddress,
-                  });
-                }}
-              >
-
-                <option value="">
-                  Select Hotel
-                </option>
-
-
-                {hotelOptions.map(
-                  (option) => (
-
-                    <option
-                      key={
-                        `${option.hotelId}-${option.branchId}`
-                      }
-
-                      value={
-                        `${option.hotelId}:${option.branchId}`
-                      }
-                    >
-                      {option.displayName}
-                    </option>
-
-                  )
+                    {hotelOptions.filter((option) =>
+                      option.displayName
+                        .toLowerCase()
+                        .includes(hotelSearch.toLowerCase())
+                    ).length === 0 && (
+                      <div className="searchable-select-empty">
+                        No hotels found
+                      </div>
+                    )}
+                  </div>
                 )}
-
-              </select>
-
+              </div>
             </div>
 
 
@@ -1020,24 +1050,24 @@ export default function HotelVoucherEditor({
 
             <button
               type="button"
-
               className="preview-print-btn"
-
-              onClick={() =>
-                window.print()
-              }
-
+              onClick={handleViewPrintableVoucher}
               disabled={
-                !isVoucherReady
+                reservation_id
+                  ? false
+                  : !(
+                      booking.hotelId &&
+                      booking.hotelBranchId &&
+                      booking.checkIn &&
+                      booking.checkOut &&
+                      booking.noOfRooms > 0 &&
+                      new Date(`${booking.checkOut}T00:00:00`) >
+                        new Date(`${booking.checkIn}T00:00:00`)
+                    )
               }
             >
-
-              <Printer size={18} />
-
-              <span>
-                Print Voucher
-              </span>
-
+              <Eye size={18} />
+              <span>View Printable Voucher</span>
             </button>
 
           </div>

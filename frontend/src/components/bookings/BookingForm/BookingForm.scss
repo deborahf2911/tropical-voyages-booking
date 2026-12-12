@@ -324,3 +324,69 @@
   }
 
 }
+
+/* =========================================================
+   SEARCHABLE TRAVEL AGENT DROPDOWN
+   ========================================================= */
+
+.searchable-select {
+  position: relative;
+  width: 100%;
+}
+
+.searchable-select input {
+  padding-right: 44px;
+}
+
+.searchable-select-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #374151;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.searchable-select-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #E4EAF2;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.searchable-select-option {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: #fff;
+  color: #374151;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.searchable-select-option:hover {
+  background: #F1F7FA;
+  color: #1C4975;
+}
+
+.searchable-select-empty {
+  padding: 12px 16px;
+  color: #6b7280;
+  font-size: 14px;
+}

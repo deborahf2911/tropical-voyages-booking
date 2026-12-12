@@ -38,9 +38,38 @@ export default function VoucherPrint() {
         setError("");
 
         if (!reservationId) {
-          throw new Error(
-            "Reservation ID is missing."
-          );
+          const previewState = location.state as {
+            booking?: Booking;
+            voucherDetails?: {
+              hotelBookingReference?: string;
+              amendmentReference?: string;
+              amendmentReason?: string;
+            };
+          } | null;
+
+          if (!previewState?.booking) {
+            throw new Error("Preview data is missing.");
+          }
+
+          setBooking(previewState.booking);
+
+          setVoucherDetails({
+            hotelBookingReference:
+              previewState.voucherDetails?.hotelBookingReference || "",
+            amendmentReference:
+              previewState.voucherDetails?.amendmentReference || "",
+            amendmentReason:
+              previewState.voucherDetails?.amendmentReason || "",
+          });
+
+          requestAnimationFrame(() => {
+            document.documentElement.setAttribute(
+              "data-voucher-ready",
+              "true"
+            );
+          });
+
+          return;
         }
 
         const numericReservationId =
@@ -82,7 +111,6 @@ export default function VoucherPrint() {
                 children,
                 arrival_date,
                 departure_date,
-                flight_details,
                 remarks
               ),
 
@@ -174,10 +202,6 @@ export default function VoucherPrint() {
 
             departureDate:
               bookingData.departure_date ??
-              "",
-
-            flightDetails:
-              bookingData.flight_details ??
               "",
 
             hotelId:
@@ -281,7 +305,7 @@ export default function VoucherPrint() {
     }
 
     loadVoucher();
-  }, [reservationId]);
+  }, [reservationId, location.state]);
 
   if (loading) {
     return (
@@ -312,14 +336,12 @@ export default function VoucherPrint() {
             onClick={() => {
               const state = location.state as {
                 returnTo?: string;
-                previewReservationId?: number;
+                returnState?: unknown;
               } | null;
 
-              if (state?.returnTo && state.previewReservationId) {
+              if (state?.returnTo) {
                 navigate(state.returnTo, {
-                  state: {
-                    previewReservationId: state.previewReservationId,
-                  },
+                  state: state.returnState,
                 });
               } else {
                 navigate(-1);
@@ -333,10 +355,12 @@ export default function VoucherPrint() {
             type="button"
             className="voucher-preview-print"
             onClick={() => {
-              window.electronAPI?.logVoucherEvent(
-                "Print Dialog Requested",
-                Number(reservationId)
-              );
+              if (reservationId) {
+                window.electronAPI?.logVoucherEvent(
+                  "Print Dialog Requested",
+                  Number(reservationId)
+                );
+              }
 
               window.print();
             }}

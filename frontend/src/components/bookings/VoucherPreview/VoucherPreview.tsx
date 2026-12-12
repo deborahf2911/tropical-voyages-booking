@@ -10,7 +10,6 @@ import {
   Globe,
   CalendarDays,
   Users,
-  Plane,
   MapPin,
   Building2,
   ClipboardList,
@@ -213,25 +212,19 @@ export default function VoucherPreview({ booking }: Props) {
               </div>
             </div>
 
-            <div className="flight-box">
-              <div className="flight-header">
-                {isHotel ? (
-                  <Plane className="info-icon" size={22} />
-                ) : (
+            {!isHotel && (
+              <div className="flight-box">
+                <div className="flight-header">
                   <ClipboardList className="info-icon" size={22} />
-                )}
+                  <span>Billing Instructions</span>
+                </div>
 
-                <span>
-                  {isHotel ? "Flight Details" : "Billing Instructions"}
-                </span>
+                <p className="flight-text">
+                  {booking.billingInstructions ||
+                    "No billing instructions provided"}
+                </p>
               </div>
-
-              <p className="flight-text">
-                {isHotel
-                  ? booking.flightDetails || "No flight details provided"
-                  : booking.billingInstructions || "No billing instructions provided"}
-              </p>
-            </div>
+            )}
           </div>
 
           <div className="voucher-bottom">

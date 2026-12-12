@@ -116,7 +116,6 @@ export async function getHotelReservations() {
           children,
           arrival_date,
           departure_date,
-          flight_details,
           remarks
         ),
         hotels (
@@ -174,7 +173,6 @@ export async function getHotelReservationsByBookingId(
           children,
           arrival_date,
           departure_date,
-          flight_details,
           remarks
         ),
         hotels (

@@ -57,8 +57,6 @@ export function createEmptyBooking(): Booking {
     adults: 0,
     children: 0,
 
-    flightDetails: "",
-
     hotelId: null,
     hotelName: "",
     hotelBranchId: null,

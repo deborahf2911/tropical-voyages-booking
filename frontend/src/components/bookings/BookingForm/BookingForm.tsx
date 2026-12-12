@@ -24,6 +24,9 @@ export default function BookingForm({
   setBooking,
 }: Props) {
   const [travelAgents, setTravelAgents] = useState<any[]>([]);
+  const [travelAgentSearch, setTravelAgentSearch] = useState("");
+  const [showTravelAgentOptions, setShowTravelAgentOptions] =
+  useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [notificationType, setNotificationType] = useState<"success" | "error">("success");
 
@@ -149,6 +152,15 @@ export default function BookingForm({
 
     loadData();
   }, [isHotel]);
+
+
+  useEffect(() => {
+    const selectedAgent = travelAgents.find(
+      (agent) => agent.agent_id === booking.travelAgentId
+    );
+
+    setTravelAgentSearch(selectedAgent?.agent_name ?? "");
+  }, [travelAgents, booking.travelAgentId]);
   
   
   const handleSaveBooking = async () => {
@@ -162,7 +174,6 @@ export default function BookingForm({
         children: booking.children,
         arrival_date: booking.arrivalDate || null,
         departure_date: booking.departureDate || null,
-        flight_details: booking.flightDetails || null,
         remarks: booking.remarks || null,
       };
 
@@ -531,45 +542,80 @@ export default function BookingForm({
         {isHotel ? (
           <>
             <div className="form-group full-width">
-              <label>Flight Details</label>
-
-              <textarea
-                rows={4}
-                value={booking.flightDetails}
-                onChange={(e) =>
-                  setBooking((prev) => ({
-                    ...prev,
-                    flightDetails: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className="form-group full-width">
               <label>Travel Agent</label>
 
-              <select
-                value={booking.travelAgentId ?? ""}
-                onChange={(e) =>
-                  setBooking((prev) => ({
-                    ...prev,
-                    travelAgentId: e.target.value
-                      ? Number(e.target.value)
-                      : null,
-                  }))
-                }
-              >
-                <option value="">Select Travel Agent</option>
+              <div className="searchable-select">
+                <input
+                  type="text"
+                  value={travelAgentSearch}
+                  onFocus={() => setShowTravelAgentOptions(true)}
+                  onChange={(e) => {
+                    setTravelAgentSearch(e.target.value);
+                    setShowTravelAgentOptions(true);
 
-                {travelAgents.map((agent) => (
-                  <option
-                    key={agent.agent_id}
-                    value={agent.agent_id}
-                  >
-                    {agent.agent_name}
-                  </option>
-                ))}
-              </select>
+                    setBooking((prev) => ({
+                      ...prev,
+                      travelAgentId: null,
+                    }));
+                  }}
+                  onBlur={() => {
+                    setTimeout(() => {
+                      setShowTravelAgentOptions(false);
+                    }, 150);
+                  }}
+                  placeholder="Search or select a travel agent..."
+                />
+
+                <button
+                  type="button"
+                  className="searchable-select-toggle"
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() =>
+                    setShowTravelAgentOptions((prev) => !prev)
+                  }
+                >
+                  ▾
+                </button>
+
+                {showTravelAgentOptions && (
+                  <div className="searchable-select-options">
+                    {travelAgents
+                      .filter((agent) =>
+                        agent.agent_name
+                          .toLowerCase()
+                          .includes(travelAgentSearch.toLowerCase())
+                      )
+                      .map((agent) => (
+                        <button
+                          type="button"
+                          key={agent.agent_id}
+                          className="searchable-select-option"
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => {
+                            setTravelAgentSearch(agent.agent_name);
+                            setBooking((prev) => ({
+                              ...prev,
+                              travelAgentId: Number(agent.agent_id),
+                            }));
+                            setShowTravelAgentOptions(false);
+                          }}
+                        >
+                          {agent.agent_name}
+                        </button>
+                      ))}
+
+                    {travelAgents.filter((agent) =>
+                      agent.agent_name
+                        .toLowerCase()
+                        .includes(travelAgentSearch.toLowerCase())
+                    ).length === 0 && (
+                      <div className="searchable-select-empty">
+                        No travel agents found
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </>
         ) : (

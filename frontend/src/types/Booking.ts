@@ -46,7 +46,6 @@ export interface Booking {
   noOfRooms: number;
 
   // Other booking details
-  flightDetails: string;
   remarks: string;
   travelAgentId: number | null;
   rating: number;
